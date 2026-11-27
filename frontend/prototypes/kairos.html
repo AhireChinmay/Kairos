@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAIROS — Global Intelligence, Books, Case Studies &amp; Membership</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            mono: ['Space Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#080808',
+            charcoal: '#121212',
+            parchment: '#F4F3EF',
+            parchmentDark: '#EAE8E1',
+            stoneShelf: '#D4D4D2',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #080808;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* 3D Curved Archive Shelf Stage */
+    .shelf-stage {
+      background: radial-gradient(circle at 50% 35%, #E3E3E1 0%, #C6C6C4 65%, #B4B4B2 100%);
+      perspective: 1400px;
+    }
+
+    .curved-ledge {
+      background: linear-gradient(180deg, #E8E8E6 0%, #B8B8B6 45%, #8F8F8D 100%);
+      box-shadow: 0 22px 35px -10px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .writing-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    .spine-item {
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-style: preserve-3d;
+    }
+
+    .spine-item:hover {
+      transform: translateY(-10px) scale(1.02);
+    }
+
+    .editorial-card {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .editorial-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Grayscale Editorial Image Treatment */
+    .grayscale-editorial {
+      filter: grayscale(100%) contrast(1.08);
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F4F4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1A1A1A;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-black selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOP FIXED HEADER BAR (4 MAIN SECTIONS + LOGIN/SIGNUP + FOUNDER ADMIN) -->
+  <!-- ===================================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 w-full border-b transition-colors duration-200 bg-[#F4F3EF]/95 border-[#DCDAD3] text-[#080808] backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Left: KAIROS Monogram Mark + Wordmark -->
+      <button onclick="navigateTo('NEWS')" class="flex items-center space-x-3 group cursor-pointer text-left">
+        <span id="brand-box" class="w-8 h-8 rounded border border-current flex items-center justify-center font-serif font-bold text-base tracking-tighter transition-transform group-hover:scale-105">
+          K
+        </span>
+        <span class="font-serif text-base sm:text-lg tracking-[0.28em] font-medium uppercase">
+          KAIROS
+        </span>
+      </button>
+
+      <!-- Center: 4 Main Navigation Sections -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center space-x-8 lg:space-x-11 text-[11px] font-mono uppercase tracking-[0.18em]">
+        <button onclick="navigateTo('NEWS')" data-nav="NEWS" class="nav-link py-1 border-b-2 border-current font-bold cursor-pointer transition-opacity">
+          NEWS
+        </button>
+        <button onclick="navigateTo('BOOKS')" data-nav="BOOKS" class="nav-link py-1 border-b-2 border-transparent opacity-65 hover:opacity-100 cursor-pointer transition-opacity">
+          BOOKS
+        </button>
+        <button onclick="navigateTo('CASE STUDIES')" data-nav="CASE STUDIES" class="nav-link py-1 border-b-2 border-transparent opacity-65 hover:opacity-100 cursor-pointer transition-opacity">
+          CASE STUDIES
+        </button>
+        <button onclick="navigateTo('MEMBERSHIP')" data-nav="MEMBERSHIP" class="nav-link py-1 border-b-2 border-transparent opacity-65 hover:opacity-100 cursor-pointer transition-opacity">
+          MEMBERSHIP
+        </button>
+      </nav>
+
+      <!-- Right: Login / Sign Up + Founder Admin Toggle -->
+      <div class="flex items-center space-x-2.5 sm:space-x-3">
+        <!-- Active User / Sign In Button -->
+        <button
+          id="header-auth-btn"
+          onclick="openAuthModal()"
+          class="px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.15em] border border-current hover:opacity-75 transition-all cursor-pointer flex items-center space-x-2"
+        >
+          <span id="header-auth-dot" class="w-1.5 h-1.5 rounded-full bg-current opacity-50"></span>
+          <span id="header-auth-label">LOGIN / SIGN UP</span>
+        </button>
+
+        <!-- Solo Founder Admin Portal Button -->
+        <button
+          id="header-admin-btn"
+          onclick="navigateTo('ADMIN')"
+          data-nav="ADMIN"
+          class="px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.14em] bg-[#080808] text-white border border-[#080808] hover:bg-[#262626] transition-colors cursor-pointer"
+          title="Solo Founder Backend Admin Portal"
+        >
+          ADMIN
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile 4-Tab Sub-Navigation -->
+    <div id="mobile-nav-bar" class="md:hidden border-t border-current/15 px-3 py-2 flex items-center justify-around text-[10px] font-mono uppercase tracking-[0.14em]">
+      <button onclick="navigateTo('NEWS')" data-nav="NEWS" class="nav-link py-1 border-b-2 border-current font-bold">NEWS</button>
+      <button onclick="navigateTo('BOOKS')" data-nav="BOOKS" class="nav-link py-1 border-b-2 border-transparent opacity-70">BOOKS</button>
+      <button onclick="navigateTo('CASE STUDIES')" data-nav="CASE STUDIES" class="nav-link py-1 border-b-2 border-transparent opacity-70">CASE STUDIES</button>
+      <button onclick="navigateTo('MEMBERSHIP')" data-nav="MEMBERSHIP" class="nav-link py-1 border-b-2 border-transparent opacity-70">MEMBERSHIP</button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: NEWS (KAIROS GLOBAL INTELLIGENCE BROADSHEET)                  -->
+  <!-- ===================================================================== -->
+  <main id="view-news" class="flex-1 bg-[#F4F3EF] text-[#111111]">
+    
+    <!-- Live Market Pulse Ticker Bar -->
+    <div class="border-b border-[#DCDAD3] bg-[#EAE8E1]/70">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between overflow-x-auto gap-6 text-[10px] sm:text-[11px] font-mono tracking-wider whitespace-nowrap">
+        <span class="font-bold uppercase tracking-[0.16em] text-[#080808]">MARKET PULSE</span>
+        <div class="flex items-center space-x-6 sm:space-x-8 text-[#2C2C2A]">
+          <span>&bull; <strong>NIFTY 50</strong> 24,180 <span class="text-[#080808]">(+0.4%)</span></span>
+          <span>&bull; <strong>S&amp;P 500</strong> 5,820 <span class="text-[#080808]">(+0.3%)</span></span>
+          <span>&bull; <strong>BRENT CRUDE</strong> $76.80</span>
+          <span>&bull; <strong>USD/INR</strong> 84.15</span>
+          <span>&bull; <strong>US 10Y</strong> 4.11%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cover Story Hero -->
+    <section class="relative border-b border-[#DCDAD3] overflow-hidden">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left 7 Cols: Editorial Cover Story Copy & 30-Second Synthesis -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-2">
+            <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#555550]">
+              KAIROS GLOBAL INTELLIGENCE
+            </p>
+            <p class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#080808]">
+              COVER STORY
+            </p>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-normal tracking-tight leading-[1.08] text-[#080808] uppercase">
+            THE GREAT REALIGNMENT &mdash; GLOBAL TRADE, POWER &amp; CAPITAL IN MOTION
+          </h1>
+
+          <div class="flex flex-col md:flex-row md:items-start gap-6 pt-2">
+            <div class="md:w-5/12 space-y-5">
+              <p class="text-sm sm:text-base text-[#3A3A38] leading-relaxed">
+                More than news &mdash; the architecture of events. Deep structural briefings for builders, investors, and aspirants.
+              </p>
+              <button
+                onclick="openReaderById('news-cover')"
+                class="inline-flex items-center space-x-3 px-6 py-3 rounded-full border border-[#080808] bg-transparent hover:bg-[#080808] hover:text-white text-xs font-mono uppercase tracking-[0.14em] transition-colors cursor-pointer"
+              >
+                <span>READ FULL DOSSIER</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+
+            <!-- 30-Second Synthesis Card -->
+            <div class="md:w-7/12 bg-white/90 border border-[#D6D4CC] rounded-xl p-5 sm:p-6 shadow-sm">
+              <p class="font-sans text-xs font-bold uppercase tracking-[0.12em] text-[#080808] mb-3.5 pb-2 border-b border-[#ECEAE3]">
+                30-Second Synthesis
+              </p>
+              <ul class="space-y-3 text-xs text-[#2E2E2C] leading-relaxed">
+                <li>
+                  <strong class="font-mono uppercase text-[10px] tracking-wider text-[#080808] block">&bull; THE PIVOT</strong>
+                  Multilateral supply chains decentralizing into regional trade corridors.
+                </li>
+                <li>
+                  <strong class="font-mono uppercase text-[10px] tracking-wider text-[#080808] block">&bull; THE ANCHOR</strong>
+                  Strategic manufacturing hubs in India, Vietnam, and Mexico gaining capital flow.
+                </li>
+                <li>
+                  <strong class="font-mono uppercase text-[10px] tracking-wider text-[#080808] block">&bull; THE OUTLOOK</strong>
+                  Central banks hedging long-term currency volatility with physical reserves.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: High-Contrast Maritime Cargo Visual -->
+        <div class="lg:col-span-5">
+          <div onclick="openReaderById('news-cover')" class="relative aspect-[4/3] w-full overflow-hidden border border-[#C8C6BE] bg-[#1A1A1A] cursor-pointer group">
+            <img
+              src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.src='https://placehold.co/900x675/1a1a1a/f4f3ef?text=GLOBAL+MARITIME+CORRIDORS'"
+              alt="Container vessel navigating strategic maritime trade corridor"
+              class="w-full h-full object-cover grayscale-editorial group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute bottom-3 left-3 bg-[#080808]/85 text-white px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em]">
+              DISPATCH 00 // MARITIME LOGISTICS
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / POWER & POLICY — Geopolitics, Trade & Global Shift -->
+    <section class="max-w-[1380px] mx-auto px-4 sm:px-8 py-12 sm:py-16 border-b border-[#DCDAD3]">
+      <div class="flex items-baseline justify-between border-b border-[#080808] pb-3 mb-8">
+        <h2 class="font-mono text-xs sm:text-sm uppercase tracking-[0.16em]">
+          <strong class="font-bold">01 / POWER &amp; POLICY</strong> &mdash; Geopolitics, Trade &amp; Global Shift
+        </h2>
+        <span class="font-mono text-[10px] text-[#555550] hidden sm:inline">GEOPOLITICAL DESK</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Main Featured Dispatch -->
+        <article onclick="openReaderById('news-01')" class="lg:col-span-8 grid grid-cols-1 md:grid-cols-12 gap-6 cursor-pointer group">
+          <div class="md:col-span-6 overflow-hidden border border-[#D4D2CA] bg-[#181818] aspect-[4/3]">
+            <img
+              src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/800x600/222222/f4f3ef?text=POWER+%26+POLICY'"
+              alt="Multilateral assembly chamber"
+              class="w-full h-full object-cover grayscale-editorial group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="md:col-span-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-[#080808] leading-snug group-hover:underline underline-offset-4">
+                THE STRAIT OF COMPETITION: HOW NEW MARITIME TRADE CORRIDORS REDRAW GLOBAL INFLUENCE
+              </h3>
+              <span class="inline-block mt-3 px-2.5 py-0.5 border border-[#080808] font-mono text-[10px] uppercase tracking-wider">
+                TRADE &amp; GEOPOLITICS
+              </span>
+              <p class="text-xs sm:text-sm text-[#3A3A38] mt-3 leading-relaxed">
+                Analysis of sovereign port investments, naval chokepoint insurance premiums, and bilateral customs agreements reshaping Eurasian and Indo-Pacific freight.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#DCDAD3]">
+              <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#080808]">EXAM &amp; STRATEGY INSIGHT</p>
+              <p class="text-xs text-[#4A4A48] mt-0.5">Key multilateral treaties and transit nodes to note.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Column 3 Sub-Dispatches -->
+        <div class="lg:col-span-4 space-y-5 lg:border-l lg:border-[#DCDAD3] lg:pl-8">
+          <article onclick="openReaderById('news-011')" class="flex items-start gap-4 cursor-pointer group pb-4 border-b border-[#DCDAD3]">
+            <img
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=300&q=80"
+              onerror="this.src='https://placehold.co/200x150/222222/ffffff?text=01.1'"
+              alt="Semiconductor wafer"
+              class="w-24 h-16 object-cover grayscale-editorial border border-[#D4D2CA] shrink-0"
+            />
+            <div>
+              <p class="font-mono text-[9px] uppercase tracking-wider text-[#555550]">01.1 / DEFENSE &amp; ALLIANCES</p>
+              <h4 class="text-xs sm:text-sm font-semibold text-[#080808] group-hover:underline mt-0.5 leading-snug">
+                The New Semiconductor Shield Across the Indo-Pacific
+              </h4>
+            </div>
+          </article>
+
+          <article onclick="openReaderById('news-012')" class="flex items-start gap-4 cursor-pointer group pb-4 border-b border-[#DCDAD3]">
+            <img
+              src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=300&q=80"
+              onerror="this.src='https://placehold.co/200x150/222222/ffffff?text=01.2'"
+              alt="Federal architecture"
+              class="w-24 h-16 object-cover grayscale-editorial border border-[#D4D2CA] shrink-0"
+            />
+            <div>
+              <p class="font-mono text-[9px] uppercase tracking-wider text-[#555550]">01.2 / FEDERAL MANDATES</p>
+              <h4 class="text-xs sm:text-sm font-semibold text-[#080808] group-hover:underline mt-0.5 leading-snug">
+                Fiscal Policy Adjustments &amp; Central Bank Rate Shifts
+              </h4>
+            </div>
+          </article>
+
+          <article onclick="openReaderById('news-013')" class="flex items-start gap-4 cursor-pointer group">
+            <img
+              src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=300&q=80"
+              onerror="this.src='https://placehold.co/200x150/222222/ffffff?text=01.3'"
+              alt="Container logistics"
+              class="w-24 h-16 object-cover grayscale-editorial border border-[#D4D2CA] shrink-0"
+            />
+            <div>
+              <p class="font-mono text-[9px] uppercase tracking-wider text-[#555550]">01.3 / TRADE BARRIERS</p>
+              <h4 class="text-xs sm:text-sm font-semibold text-[#080808] group-hover:underline mt-0.5 leading-snug">
+                Cross-Border Tariffs and Regional Supply Chain Moats
+              </h4>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / CAPITAL & MARKETS — Inverted Dark Obsidian Band -->
+    <section class="bg-[#0B0B0B] text-white py-14 sm:py-16 border-y border-[#222222]">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-8">
+        <div class="flex items-baseline justify-between border-b border-[#2E2E2E] pb-3 mb-8">
+          <h2 class="font-mono text-xs sm:text-sm uppercase tracking-[0.16em]">
+            <strong class="font-bold text-white">02 / CAPITAL &amp; MARKETS</strong> <span class="text-[#A3A3A3]">&mdash; The Flow of Global Money</span>
+          </h2>
+          <span class="font-mono text-[10px] text-[#8A8A8A] hidden sm:inline">MACRO &amp; TREASURY</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Column 1 -->
+          <article onclick="openReaderById('news-021')" class="lg:col-span-4 flex gap-4 cursor-pointer group">
+            <img
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80"
+              onerror="this.src='https://placehold.co/300x400/181818/ffffff?text=MARKETS'"
+              alt="Financial towers"
+              class="w-28 sm:w-32 h-44 object-cover grayscale-editorial border border-[#2E2E2E] shrink-0"
+            />
+            <div class="flex flex-col justify-between">
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-wider text-[#9A9A9A]">MARKETS</p>
+                <h3 class="font-serif text-lg font-semibold text-white group-hover:underline mt-1 leading-snug">
+                  Macro Bond Yields &amp; The New Credit Cycle
+                </h3>
+                <p class="font-mono text-[9px] uppercase text-[#8A8A8A] mt-3 mb-2">FINANCIAL ANALYSIS</p>
+                <div class="space-y-1.5 font-mono text-[10px] text-[#D4D4D4]">
+                  <div class="flex justify-between"><span>10Y Real Yield</span><span>+2.14%</span></div>
+                  <div class="flex justify-between"><span>IG Credit Spread</span><span>0.89%</span></div>
+                  <div class="flex justify-between"><span>Liquidity Index</span><span>-1.45%</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Column 2 -->
+          <article onclick="openReaderById('news-022')" class="lg:col-span-4 flex gap-4 cursor-pointer group lg:border-l lg:border-[#242424] lg:pl-6">
+            <img
+              src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=400&q=80"
+              onerror="this.src='https://placehold.co/300x400/181818/ffffff?text=BANKING'"
+              alt="Central bank facade"
+              class="w-28 sm:w-32 h-44 object-cover grayscale-editorial border border-[#2E2E2E] shrink-0"
+            />
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-wider text-[#9A9A9A]">BANKING</p>
+              <h3 class="font-serif text-lg font-semibold text-white group-hover:underline mt-1 leading-snug">
+                Reserve Requirements &amp; Digital Sovereign Currencies
+              </h3>
+              <p class="font-mono text-[9px] uppercase text-[#8A8A8A] mt-3 mb-1.5">KEY SYNTHESIS</p>
+              <ul class="space-y-1.5 text-xs text-[#CCCCCC] leading-relaxed">
+                <li>&bull; Cross-border wholesale settlement rails bypass correspondent delays.</li>
+                <li>&bull; Tier-1 capital buffers tighten across commercial lenders.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Column 3 -->
+          <div class="lg:col-span-4 lg:border-l lg:border-[#242424] lg:pl-6 flex flex-col justify-between space-y-5">
+            <article onclick="openReaderById('news-023')" class="cursor-pointer group pb-4 border-b border-[#242424]">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-[#9A9A9A]">ETFs &amp; INDEXES</p>
+              <h4 class="font-serif text-base sm:text-lg font-semibold text-white group-hover:underline mt-1">
+                Institutional Capital Swelling in Commodity Funds
+              </h4>
+            </article>
+
+            <article onclick="openReaderById('news-024')" class="cursor-pointer group">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-[#9A9A9A]">FOREX</p>
+              <h4 class="font-serif text-base sm:text-lg font-semibold text-white group-hover:underline mt-1">
+                Currency Fluctuations: The Dollar Index Resilience vs Emerging Markets
+              </h4>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="px-2.5 py-0.5 rounded-full border border-[#444444] font-mono text-[9px] uppercase text-[#D4D4D4]">INVESTOR TAKEAWAY</span>
+                <span class="px-2.5 py-0.5 rounded-full border border-[#444444] font-mono text-[9px] uppercase text-[#D4D4D4]">ASPIRANT LENS</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / BUILDERS & MANIA — Corporate Architecture & Enterprise Shifts -->
+    <section class="max-w-[1380px] mx-auto px-4 sm:px-8 py-12 sm:py-16 border-b border-[#DCDAD3]">
+      <div class="flex items-baseline justify-between border-b border-[#080808] pb-3 mb-8">
+        <h2 class="font-mono text-xs sm:text-sm uppercase tracking-[0.16em]">
+          <strong class="font-bold">03 / BUILDERS &amp; MANIA</strong> &mdash; Corporate Architecture &amp; Enterprise Shifts
+        </h2>
+        <span class="font-mono text-[10px] text-[#555550] hidden sm:inline">UNIT ECONOMICS</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Lead Corporate Playbook -->
+        <article onclick="openReaderById('news-03')" class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-5 cursor-pointer group">
+          <div class="sm:col-span-5 aspect-[4/3] sm:aspect-auto overflow-hidden border border-[#D4D2CA] bg-[#181818]">
+            <img
+              src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/500x500/222222/ffffff?text=BUILDERS'"
+              alt="Executive in boardroom"
+              class="w-full h-full object-cover grayscale-editorial group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="sm:col-span-7 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl font-semibold text-[#080808] uppercase leading-snug group-hover:underline">
+                REVERSE ENGINEERING THE &#8377;500M UNIT ECONOMICS PLAYBOOK:
+              </h3>
+              <p class="text-xs sm:text-sm font-semibold text-[#2C2C2A] mt-1">
+                How Moats Are Built in High-Friction Markets
+              </p>
+              <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#080808] mt-3 mb-1.5">BRIEFING</p>
+              <ul class="space-y-1 text-xs text-[#3A3A38] leading-relaxed">
+                <li>&bull; Customer acquisition payback compressed under 90 days.</li>
+                <li>&bull; Gross margins protected at 74% via proprietary distribution.</li>
+                <li>&bull; Zero-bloat operating leverage across global cohorts.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right 3 Builder Cards -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-5 lg:border-l lg:border-[#DCDAD3] lg:pl-8">
+          <article onclick="openReaderById('news-031')" class="cursor-pointer group">
+            <div class="aspect-[16/10] overflow-hidden border border-[#D4D2CA] mb-2.5 bg-[#181818]">
+              <img
+                src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=500&q=80"
+                onerror="this.src='https://placehold.co/400x250/181818/ffffff?text=M%26A'"
+                alt="AI infrastructure geometry"
+                class="w-full h-full object-cover grayscale-editorial group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <p class="font-mono text-[9px] uppercase tracking-wider text-[#555550]">M&amp;A TRACKER</p>
+            <h4 class="text-xs sm:text-sm font-semibold text-[#080808] group-hover:underline mt-1 leading-snug">
+              Sovereign Wealth Funds Accelerating AI Infrastructure Acquisitions
+            </h4>
+          </article>
+
+          <article onclick="openReaderById('news-032')" class="cursor-pointer group">
+            <div class="aspect-[16/10] overflow-hidden border border-[#D4D2CA] mb-2.5 bg-[#181818]">
+              <img
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=500&q=80"
+                onerror="this.src='https://placehold.co/400x250/181818/ffffff?text=DEBRIEF'"
+                alt="Minimalist conference room"
+                class="w-full h-full object-cover grayscale-editorial group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <p class="font-mono text-[9px] uppercase tracking-wider text-[#555550]">FOUNDER DEBRIEF</p>
+            <h4 class="text-xs sm:text-sm font-semibold text-[#080808] group-hover:underline mt-1 leading-snug">
+              The Unit Economics of Luxury Margin Expansion
+            </h4>
+          </article>
+
+          <article onclick="openReaderById('news-033')" class="cursor-pointer group">
+            <div class="aspect-[16/10] overflow-hidden border border-[#D4D2CA] mb-2.5 bg-[#181818]">
+              <img
+                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=500&q=80"
+                onerror="this.src='https://placehold.co/400x250/181818/ffffff?text=VENTURE'"
+                alt="Data center corridor"
+                class="w-full h-full object-cover grayscale-editorial group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <p class="font-mono text-[9px] uppercase tracking-wider text-[#555550]">VENTURE MANIA</p>
+            <h4 class="text-xs sm:text-sm font-semibold text-[#080808] group-hover:underline mt-1 leading-snug">
+              Enterprise AI vs Legacy Tech Capex Cycles
+            </h4>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / CULTURE & CURIOSITY — The Human Flow & Status Economy -->
+    <section class="max-w-[1380px] mx-auto px-4 sm:px-8 py-12 sm:py-16">
+      <div class="flex items-baseline justify-between border-b border-[#080808] pb-3 mb-8">
+        <h2 class="font-mono text-xs sm:text-sm uppercase tracking-[0.16em]">
+          <strong class="font-bold">04 / CULTURE &amp; CURIOSITY</strong> &mdash; The Human Flow &amp; Status Economy
+        </h2>
+        <span class="font-mono text-[10px] text-[#555550] hidden sm:inline">STATUS &amp; MOBILITY</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article onclick="openReaderById('news-041')" class="cursor-pointer group">
+          <div class="aspect-[16/10] overflow-hidden border border-[#D4D2CA] mb-3 bg-[#181818]">
+            <img
+              src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=500&q=80"
+              onerror="this.src='https://placehold.co/400x250/222222/ffffff?text=MIGRATION'"
+              alt="Grand European hotel architecture"
+              class="w-full h-full object-cover grayscale-editorial group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <p class="font-mono text-[9px] uppercase tracking-wider text-[#555550]">THE PASSPORT MIGRATION</p>
+          <h4 class="text-sm font-semibold text-[#080808] group-hover:underline mt-1 leading-snug">
+            Golden Visas &amp; Wealth Relocation Hubs
+          </h4>
+        </article>
+
+        <article onclick="openReaderById('news-042')" class="cursor-pointer group">
+          <div class="aspect-[16/10] overflow-hidden border border-[#D4D2CA] mb-3 bg-[#181818]">
+            <img
+              src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=500&q=80"
+              onerror="this.src='https://placehold.co/400x250/222222/ffffff?text=STATUS'"
+              alt="Editorial archival documents"
+              class="w-full h-full object-cover grayscale-editorial group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <p class="font-mono text-[9px] uppercase tracking-wider text-[#555550]">STATUS ECONOMY</p>
+          <h4 class="text-sm font-semibold text-[#080808] group-hover:underline mt-1 leading-snug">
+            The Psychology Behind Luxury Brand Pricing Resilience
+          </h4>
+        </article>
+
+        <article onclick="openReaderById('news-043')" class="cursor-pointer group">
+          <div class="aspect-[16/10] overflow-hidden border border-[#D4D2CA] mb-3 bg-[#181818]">
+            <img
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80"
+              onerror="this.src='https://placehold.co/400x250/222222/ffffff?text=HOLDINGS'"
+              alt="Classical estate architecture"
+              class="w-full h-full object-cover grayscale-editorial group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <p class="font-mono text-[9px] uppercase tracking-wider text-[#555550]">CELEBRITY HOLDINGS</p>
+          <h4 class="text-sm font-semibold text-[#080808] group-hover:underline mt-1 leading-snug">
+            How Athletic &amp; Cultural Icons Structure Holding Ventures
+          </h4>
+        </article>
+
+        <article onclick="openReaderById('news-044')" class="cursor-pointer group">
+          <div class="aspect-[16/10] overflow-hidden border border-[#D4D2CA] mb-3 bg-[#181818]">
+            <img
+              src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=500&q=80"
+              onerror="this.src='https://placehold.co/400x250/222222/ffffff?text=HOROLOGY'"
+              alt="Mechanical chronometer watch"
+              class="w-full h-full object-cover grayscale-editorial group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <p class="font-mono text-[9px] uppercase tracking-wider text-[#555550]">EXPLORATION &amp; CURIOSITY</p>
+          <h4 class="text-sm font-semibold text-[#080808] group-hover:underline mt-1 leading-snug">
+            The Remote High-Value Travel Nodes of 2027
+          </h4>
+        </article>
+      </div>
+
+      <!-- Weekly Intelligence Dossier Email Signup Strip -->
+      <div class="mt-14 rounded-xl border border-[#D4D2CA] bg-[#EAE8E1] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <h3 class="font-mono text-sm sm:text-base font-bold uppercase tracking-[0.12em] text-[#080808]">
+            THE WEEKLY INTELLIGENCE DOSSIER
+          </h3>
+          <p class="text-xs sm:text-sm text-[#3A3A38] mt-1">
+            One email every Sunday. Zero noise. Pure signal.
+          </p>
+        </div>
+
+        <form onsubmit="handleWeeklyDossierSignup(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+          <input
+            id="weekly-dossier-email"
+            type="email"
+            required
+            placeholder="Enter email address"
+            class="px-4 py-3 rounded-md bg-white border border-[#C8C6BE] text-sm text-[#080808] placeholder-[#7A7A78] outline-none focus:border-[#080808] sm:w-72"
+          />
+          <button
+            type="submit"
+            class="px-6 py-3 rounded-full border border-[#080808] bg-transparent hover:bg-[#080808] hover:text-white font-mono text-xs uppercase tracking-[0.14em] font-bold transition-colors cursor-pointer whitespace-nowrap"
+          >
+            JOIN THE EMPIRE &rarr;
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2 & VIEW 3: BOOKS & CASE STUDIES (3D SHELF + STUDIO GRID)        -->
+  <!-- ===================================================================== -->
+  <section id="view-archive" class="hidden flex-1 flex-col bg-white text-[#080808]">
+    
+    <!-- Top 3D Curved Archive Shelf -->
+    <div class="shelf-stage relative w-full border-b border-[#B0B0AE] select-none overflow-hidden">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-10 pt-5 pb-2 flex items-center justify-between text-[10px] font-mono tracking-[0.16em] uppercase text-[#4A4A48]">
+        <span id="archive-eyebrow-left">KAIROS // BOOK MONOGRAPH SHELF</span>
+        <span id="archive-eyebrow-status" class="hidden sm:inline">
+          ON THE DECK &mdash; <strong id="shelf-top-code" class="text-[#080808]">BK-001</strong> <span id="shelf-top-short">SOVEREIGN CAPITAL</span>
+        </span>
+        <button onclick="openSavedDrawer()" class="hover:text-black cursor-pointer">
+          SAVED (<span id="top-saved-count">0</span>)
+        </button>
+      </div>
+
+      <!-- 3D Spines & Center Square Cover Stage -->
+      <div class="relative w-full max-w-[1440px] mx-auto pt-4 sm:pt-8 pb-2 px-4 flex flex-col items-center">
+        <div id="shelf-track" class="relative w-full h-[265px] sm:h-[310px] flex items-end justify-center gap-1 sm:gap-1.5 md:gap-2 px-2 z-20">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Curved Architectural Shelf Ledge -->
+        <div class="relative w-[108%] -mx-[4%] h-4 sm:h-5 rounded-t-[100%] curved-ledge z-10 -mt-1 border-t border-white/60">
+          <div class="w-full h-full flex justify-between items-center px-12 opacity-40">
+            <span class="w-1 h-1 rounded-full bg-black"></span>
+            <span class="w-1 h-1 rounded-full bg-black"></span>
+            <span class="w-1 h-1 rounded-full bg-black"></span>
+            <span class="w-1 h-1 rounded-full bg-black"></span>
+            <span class="w-1 h-1 rounded-full bg-black"></span>
+            <span class="w-1 h-1 rounded-full bg-black"></span>
+            <span class="w-1 h-1 rounded-full bg-black"></span>
+            <span class="w-1 h-1 rounded-full bg-black"></span>
+            <span class="w-1 h-1 rounded-full bg-black"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shelf Controls, Metadata & Interactive 2015–2026 Timeline Scrubber -->
+      <div class="w-full max-w-[1380px] mx-auto px-6 sm:px-10 pt-5 pb-6">
+        <div class="flex items-center justify-between max-w-2xl mx-auto mb-6">
+          <button onclick="stepShelf(-1)" aria-label="Previous Edition" class="w-9 h-9 rounded-full border border-[#8E8E8C] bg-white/30 hover:bg-[#080808] hover:text-white hover:border-[#080808] flex items-center justify-center transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+          </button>
+
+          <div class="text-center px-4">
+            <div class="flex items-center justify-center space-x-2 font-mono text-[10px] tracking-[0.18em] text-[#4A4A48] uppercase mb-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#080808]"></span>
+              <span id="shelf-meta-code">BK-001 &mdash; STRATEGY &amp; FINANCE</span>
+            </div>
+            <h2 id="shelf-meta-title" class="text-lg sm:text-xl font-semibold tracking-tight text-[#080808]">
+              The Sovereign Individual &mdash; Strategic Synthesis
+            </h2>
+            <p id="shelf-meta-sub" class="text-xs text-[#4F4F4D] mt-0.5">
+              Included in ULTIMATE ($17/mo) or $24 Individual Purchase
+            </p>
+          </div>
+
+          <button onclick="stepShelf(1)" aria-label="Next Edition" class="w-9 h-9 rounded-full border border-[#8E8E8C] bg-white/30 hover:bg-[#080808] hover:text-white hover:border-[#080808] flex items-center justify-center transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Interactive 2015–2026 Timeline Scrubber -->
+        <div class="w-full pt-1">
+          <div id="timeline-ticks" class="w-full h-7 flex items-end justify-between gap-[2px] cursor-pointer" title="Scrub archive timeline"></div>
+          <div class="w-full flex items-center justify-between font-mono text-[10px] text-[#4A4A48] mt-1.5 tracking-wider">
+            <span>2015</span>
+            <span>'16</span>
+            <span>'17</span>
+            <span>'18</span>
+            <span>'19</span>
+            <span>2020</span>
+            <span>'21</span>
+            <span>'22</span>
+            <span>'23</span>
+            <span>'24</span>
+            <span>2025</span>
+            <span class="font-bold text-[#080808]">2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Utility Bar: Genre Filter Tabs + Search + Saved Bookmarks -->
+    <div class="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-[#E5E5E5]">
+      <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div id="archive-genre-tabs" class="flex items-center space-x-6 sm:space-x-8 overflow-x-auto pb-1 md:pb-0">
+          <!-- Populated dynamically for BOOKS vs CASE STUDIES -->
+        </div>
+
+        <div class="flex items-center justify-between md:justify-end space-x-4 sm:space-x-5">
+          <span class="font-sans text-xs sm:text-sm font-medium tracking-[0.18em] uppercase text-[#080808]">
+            GENRE
+          </span>
+
+          <div class="relative flex items-center">
+            <svg class="w-3.5 h-3.5 text-[#737373] absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <input
+              id="archive-search"
+              type="text"
+              oninput="handleArchiveSearch(this.value)"
+              placeholder="Search editions..."
+              class="w-44 sm:w-56 pl-9 pr-4 py-1.5 rounded-full bg-[#F3F3F3] border border-transparent focus:border-[#080808] focus:bg-white text-xs text-[#080808] placeholder-[#8A8A8A] outline-none transition-all"
+            />
+          </div>
+
+          <button onclick="openSavedDrawer()" class="relative p-2 rounded-full hover:bg-[#F3F3F3] transition-colors cursor-pointer" title="Saved Reading List">
+            <svg class="w-4 h-4 text-[#080808]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+            </svg>
+            <span id="saved-badge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#080808] text-white font-mono text-[9px] flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Column Luxury Studio Grid -->
+    <div class="flex-grow max-w-[1380px] w-full mx-auto px-6 sm:px-10 pt-10 pb-20">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-[#666666] mb-8 gap-2">
+        <p id="archive-results-label" class="font-mono text-[11px] uppercase tracking-[0.12em]">Showing Curated Editions</p>
+        <div class="flex items-center space-x-5 font-mono text-[10px] uppercase tracking-[0.14em]">
+          <span>INDIVIDUAL PURCHASE AVAILABLE</span>
+          <span>&bull;</span>
+          <span class="text-[#080808] font-bold">INCLUDED IN ULTIMATE ($17/MO)</span>
+        </div>
+      </div>
+
+      <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: MEMBERSHIP (DARK OBSIDIAN 'CLARITY IN A NOISY WORLD.')         -->
+  <!-- ===================================================================== -->
+  <section id="view-membership" class="hidden flex-1 bg-[#080808] text-white py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8">
+      
+      <!-- Header Block -->
+      <div class="text-center max-w-2xl mx-auto">
+        <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border border-[#2A2A2A] bg-[#111111] font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4D4D4] mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+          <span>EXECUTIVE INTELLIGENCE &amp; INSIGHTS</span>
+        </div>
+
+        <h1 class="font-sans text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-white leading-[1.08]">
+          Clarity in a noisy world.
+        </h1>
+
+        <p class="mt-5 text-sm sm:text-base text-[#A3A3A3] leading-relaxed">
+          Unfiltered global news, strategic case studies, and distilled book frameworks built for ambitious decision-makers.
+        </p>
+
+        <!-- MONTHLY / ANNUAL (2 MONTHS FREE) Toggle -->
+        <div class="mt-9 inline-flex items-center p-1.5 rounded-xl border border-[#262626] bg-[#111111]">
+          <button
+            id="billing-monthly-btn"
+            onclick="setBillingCycle('MONTHLY')"
+            class="px-5 py-2.5 rounded-lg bg-white text-[#080808] font-mono text-xs font-bold uppercase tracking-[0.14em] transition-all cursor-pointer"
+          >
+            MONTHLY
+          </button>
+          <button
+            id="billing-annual-btn"
+            onclick="setBillingCycle('ANNUAL')"
+            class="px-5 py-2.5 rounded-lg text-[#A3A3A3] hover:text-white font-mono text-xs font-bold uppercase tracking-[0.14em] transition-all flex items-center space-x-2 cursor-pointer"
+          >
+            <span>ANNUAL</span>
+            <span class="px-2 py-0.5 rounded bg-[#1E1E1E] border border-[#333333] text-[9px] text-white">2 MONTHS FREE</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Pricing Cards: PRO vs ULTIMATE -->
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        
+        <!-- Tier 01 — ESSENTIAL: PRO -->
+        <div class="rounded-2xl border border-[#222222] bg-[#0D0D0D] p-8 sm:p-10 flex flex-col justify-between">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8A8A8A]">
+              TIER 01 &mdash; ESSENTIAL
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-2">
+              PRO
+            </h2>
+            <p class="text-sm text-[#9A9A9A] mt-2 leading-relaxed">
+              Stay ahead of global events, geopolitics, and market shifts with zero noise.
+            </p>
+
+            <div class="mt-7 pb-7 border-b border-[#1F1F1F]">
+              <div class="flex items-baseline space-x-1.5">
+                <span id="pro-price-display" class="text-5xl font-bold tracking-tight text-white">$9</span>
+                <span class="text-sm text-[#8A8A8A]">/ month</span>
+              </div>
+              <p id="pro-billing-note" class="text-xs text-[#737373] mt-2">
+                Billed monthly. Cancel anytime.
+              </p>
+            </div>
+
+            <div class="mt-7">
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8A8A8A] mb-4">
+                WHAT'S INCLUDED
+              </p>
+              <ul class="space-y-3.5 text-sm text-[#E5E5E5]">
+                <li class="flex items-start space-x-3">
+                  <span class="text-white font-mono mt-0.5">&#10003;</span>
+                  <span class="font-semibold text-white">Full Access to News</span>
+                </li>
+                <li class="flex items-start space-x-3">
+                  <span class="text-[#8A8A8A] font-mono mt-0.5">&#10003;</span>
+                  <span class="text-[#CCCCCC]">Daily Geopolitical &amp; Global Market Updates</span>
+                </li>
+                <li class="flex items-start space-x-3">
+                  <span class="text-[#8A8A8A] font-mono mt-0.5">&#10003;</span>
+                  <span class="text-[#CCCCCC]">Distraction-Free, Ad-Free Reading Interface</span>
+                </li>
+                <li class="flex items-start space-x-3">
+                  <span class="text-[#8A8A8A] font-mono mt-0.5">&#10003;</span>
+                  <span class="text-[#CCCCCC]">Web &amp; Mobile Reader Access</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-10">
+            <button
+              id="pro-cta-btn"
+              onclick="startSubscriptionCheckout('PRO')"
+              class="w-full py-4 px-6 rounded-xl border border-[#2E2E2E] bg-[#141414] hover:bg-white hover:text-[#080808] hover:border-white text-white font-semibold text-sm transition-colors cursor-pointer"
+            >
+              Subscribe to PRO &mdash; $9 / month
+            </button>
+          </div>
+        </div>
+
+        <!-- Tier 02 — ALL-ACCESS: ULTIMATE -->
+        <div class="rounded-2xl border border-white/80 bg-[#111111] p-8 sm:p-10 flex flex-col justify-between shadow-[0_0_50px_-15px_rgba(255,255,255,0.12)]">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#B3B3B3]">
+                TIER 02 &mdash; ALL-ACCESS
+              </p>
+              <span class="px-3 py-1 rounded-full bg-white text-[#080808] font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
+                RECOMMENDED
+              </span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-2">
+              ULTIMATE
+            </h2>
+            <p class="text-sm text-[#B3B3B3] mt-2 leading-relaxed">
+              Complete intelligence: daily news paired with deep-dive case studies, book summaries, and monthly briefings.
+            </p>
+
+            <div class="mt-7 pb-7 border-b border-[#262626]">
+              <div class="flex items-baseline space-x-1.5">
+                <span id="ultimate-price-display" class="text-5xl font-bold tracking-tight text-white">$17</span>
+                <span class="text-sm text-[#8A8A8A]">/ month</span>
+              </div>
+              <p id="ultimate-billing-note" class="text-xs text-[#8A8A8A] mt-2">
+                Billed monthly. Cancel anytime.
+              </p>
+            </div>
+
+            <div class="mt-7">
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8A8A8A] mb-4">
+                EVERYTHING IN PRO, PLUS:
+              </p>
+              <ul class="space-y-4 text-sm">
+                <li class="flex items-start space-x-3">
+                  <span class="w-4 h-4 rounded-full border border-[#525252] flex items-center justify-center text-[10px] text-white shrink-0 mt-0.5">&#10003;</span>
+                  <div>
+                    <p class="font-semibold text-white">Unlimited Access to News</p>
+                  </div>
+                </li>
+                <li class="flex items-start space-x-3">
+                  <span class="w-4 h-4 rounded-full border border-[#525252] flex items-center justify-center text-[10px] text-white shrink-0 mt-0.5">&#10003;</span>
+                  <div>
+                    <p class="font-semibold text-white">Case Studies</p>
+                    <p class="text-xs text-[#9A9A9A] mt-0.5">In-depth strategic breakdowns every fortnight</p>
+                  </div>
+                </li>
+                <li class="flex items-start space-x-3">
+                  <span class="w-4 h-4 rounded-full border border-[#525252] flex items-center justify-center text-[10px] text-white shrink-0 mt-0.5">&#10003;</span>
+                  <div>
+                    <p class="font-semibold text-white">Book Summaries</p>
+                    <p class="text-xs text-[#9A9A9A] mt-0.5">Actionable synthesis of seminal business &amp; strategy books</p>
+                  </div>
+                </li>
+                <li class="flex items-start space-x-3">
+                  <span class="w-4 h-4 rounded-full border border-[#525252] flex items-center justify-center text-[10px] text-white shrink-0 mt-0.5">&#10003;</span>
+                  <div>
+                    <p class="font-semibold text-white">Monthly News Summaries</p>
+                    <p class="text-xs text-[#9A9A9A] mt-0.5">Executive macro recap connecting the month's biggest shifts</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-10">
+            <button
+              id="ultimate-cta-btn"
+              onclick="startSubscriptionCheckout('ULTIMATE')"
+              class="w-full py-4 px-6 rounded-xl bg-white hover:bg-[#E5E5E5] text-[#080808] font-bold text-sm transition-colors cursor-pointer"
+            >
+              Subscribe to ULTIMATE &mdash; $17 / month
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 5: SOLO FOUNDER ADMIN PORTAL (PURE BLACK & WHITE)                -->
+  <!-- ===================================================================== -->
+  <section id="view-admin" class="hidden flex-1 bg-white text-[#080808]">
+    <!-- Top Admin Control Bar -->
+    <div class="border-b-2 border-[#080808] bg-[#F4F4F4]">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-mono text-base sm:text-lg font-bold uppercase tracking-wider">
+            ADMIN PORTAL // KAIROS SOLO FOUNDER CONTROL
+          </h1>
+          <p class="font-mono text-[11px] text-[#525252] mt-0.5">
+            EDGE CDN: OPERATIONAL &bull; CLOUDFLARE R2: CONNECTED &bull; RAZORPAY WEBHOOKS: LIVE
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            onclick="triggerReleaseBroadcast()"
+            class="px-4 py-2 border-2 border-[#080808] bg-white hover:bg-[#080808] hover:text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+          >
+            [ TRIGGER NOTIFICATION FOR NEW RELEASE ]
+          </button>
+          <button
+            onclick="navigateTo('NEWS')"
+            class="px-4 py-2 bg-[#080808] text-white hover:bg-[#262626] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
+          >
+            &larr; EXIT ADMIN
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8 py-8">
+      <!-- Lean Metrics Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="border-2 border-[#080808] p-4">
+          <p class="font-mono text-[10px] uppercase text-[#525252]">SUBSCRIBER RECORDS</p>
+          <p id="admin-stat-subscribers" class="font-mono text-2xl sm:text-3xl font-bold mt-1">7</p>
+        </div>
+        <div class="border-2 border-[#080808] p-4">
+          <p class="font-mono text-[10px] uppercase text-[#525252]">BOOKS IN ARCHIVE</p>
+          <p id="admin-stat-books" class="font-mono text-2xl sm:text-3xl font-bold mt-1">6</p>
+        </div>
+        <div class="border-2 border-[#080808] p-4">
+          <p class="font-mono text-[10px] uppercase text-[#525252]">CASE STUDIES IN ARCHIVE</p>
+          <p id="admin-stat-cases" class="font-mono text-2xl sm:text-3xl font-bold mt-1">6</p>
+        </div>
+        <div class="border-2 border-[#080808] p-4">
+          <p class="font-mono text-[10px] uppercase text-[#525252]">AUTOMATED EMAIL QUEUE</p>
+          <p class="font-mono text-lg sm:text-xl font-bold mt-2">READY (100K+)</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left 7 Cols: Lean Subscriber Records Table -->
+        <div class="lg:col-span-7 border-2 border-[#080808]">
+          <div class="p-4 border-b-2 border-[#080808] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-mono text-sm font-bold uppercase tracking-wider">SUBSCRIBER RECORDS</h2>
+              <p class="text-xs text-[#525252]">Email ID, Paid Tier / Batch / Individual Item, and Status</p>
+            </div>
+            <input
+              id="admin-search-input"
+              type="text"
+              oninput="renderAdminTable()"
+              placeholder="Search email or tier..."
+              class="border-2 border-[#080808] px-3 py-1.5 text-xs font-mono outline-none sm:w-56"
+            />
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b-2 border-[#080808] bg-[#F4F4F4] font-mono text-xs uppercase">
+                  <th class="py-3 px-4">EMAIL ADDRESS</th>
+                  <th class="py-3 px-4">BATCH / ACCESS</th>
+                  <th class="py-3 px-4">STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="admin-subscriber-tbody" class="divide-y divide-[#080808] font-mono text-xs sm:text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="px-4 py-3 border-t-2 border-[#080808] bg-[#F4F4F4] font-mono text-xs flex items-center justify-between">
+            <span id="admin-table-footer">TOTAL RECORD COUNT: 7 DISPLAYED</span>
+            <span>SYSTEM: OPERATIONAL</span>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Publish New Book or Case Study Form -->
+        <div class="lg:col-span-5 border-2 border-[#080808] p-6">
+          <h2 class="font-mono text-sm font-bold uppercase tracking-wider pb-3 border-b-2 border-[#080808] mb-5">
+            PUBLISH NEW BOOK OR CASE STUDY
+          </h2>
+
+          <form id="admin-publish-form" onsubmit="handleAdminPublish(event)" class="space-y-4">
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1.5">SECTION DESTINATION *</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 border-2 border-[#080808] p-2.5 cursor-pointer font-mono text-xs">
+                  <input type="radio" name="pub-section" value="BOOKS" checked class="accent-black" />
+                  <span>BOOKS</span>
+                </label>
+                <label class="flex items-center gap-2 border-2 border-[#080808] p-2.5 cursor-pointer font-mono text-xs">
+                  <input type="radio" name="pub-section" value="CASE STUDIES" class="accent-black" />
+                  <span>CASE STUDIES</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1.5" for="admin-pub-title">TITLE *</label>
+              <input
+                id="admin-pub-title"
+                type="text"
+                required
+                placeholder="Enter edition title..."
+                class="w-full border-2 border-[#080808] px-3 py-2 text-sm outline-none"
+              />
+            </div>
+
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1.5">GENRE TAG (SELECT ONE) *</label>
+              <div class="grid grid-cols-3 gap-2 font-mono text-[11px]">
+                <label class="flex items-center gap-1.5 border-2 border-[#080808] p-2 cursor-pointer">
+                  <input type="radio" name="pub-genre" value="Soft Skills" class="accent-black" />
+                  <span>SOFT SKILLS</span>
+                </label>
+                <label class="flex items-center gap-1.5 border-2 border-[#080808] p-2 cursor-pointer">
+                  <input type="radio" name="pub-genre" value="Marketing" class="accent-black" />
+                  <span>MARKETING</span>
+                </label>
+                <label class="flex items-center gap-1.5 border-2 border-[#080808] p-2 cursor-pointer">
+                  <input type="radio" name="pub-genre" value="Strategy" checked class="accent-black" />
+                  <span>STRATEGY</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-mono text-xs font-bold uppercase mb-1.5" for="admin-pub-price">INDIVIDUAL PRICE (USD) *</label>
+                <input
+                  id="admin-pub-price"
+                  type="number"
+                  min="5"
+                  max="999"
+                  value="29"
+                  required
+                  class="w-full border-2 border-[#080808] px-3 py-2 text-sm font-mono outline-none"
+                />
+              </div>
+              <div>
+                <label class="block font-mono text-xs font-bold uppercase mb-1.5" for="admin-pub-year">RELEASE YEAR</label>
+                <input
+                  id="admin-pub-year"
+                  type="text"
+                  value="2026"
+                  class="w-full border-2 border-[#080808] px-3 py-2 text-sm font-mono outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1.5" for="admin-pub-summary">EXECUTIVE ABSTRACT *</label>
+              <textarea
+                id="admin-pub-summary"
+                rows="3"
+                required
+                placeholder="Brief summary for readers..."
+                class="w-full border-2 border-[#080808] px-3 py-2 text-sm outline-none"
+              ></textarea>
+            </div>
+
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1.5">CLOUDFLARE R2 CONTENT FILE</label>
+              <label class="flex items-center justify-between border-2 border-[#080808] px-3 py-2.5 cursor-pointer hover:bg-[#F4F4F4] font-mono text-xs">
+                <span id="admin-file-name">SELECT FILE (.PDF / .MD)</span>
+                <span class="underline">BROWSE</span>
+                <input type="file" accept=".pdf,.md,.txt" class="hidden" onchange="updateAdminFileLabel(this)" />
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 bg-[#080808] text-white hover:bg-[#262626] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
+            >
+              [ PUBLISH &amp; NOTIFY SUBSCRIBERS ]
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- UNIVERSAL FOOTER                                                      -->
+  <!-- ===================================================================== -->
+  <footer id="site-footer" class="border-t border-[#DCDAD3] bg-[#F4F3EF] text-[#111111] py-8">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-[11px] font-mono uppercase tracking-[0.14em]">
+      <div class="flex items-center space-x-3">
+        <span class="w-7 h-7 rounded border border-current flex items-center justify-center font-serif font-bold text-sm">K</span>
+        <span class="font-serif text-sm tracking-[0.25em]">KAIROS</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <button onclick="navigateTo('NEWS')" class="hover:underline cursor-pointer">NEWS</button>
+        <button onclick="navigateTo('BOOKS')" class="hover:underline cursor-pointer">BOOKS</button>
+        <button onclick="navigateTo('CASE STUDIES')" class="hover:underline cursor-pointer">CASE STUDIES</button>
+        <button onclick="navigateTo('MEMBERSHIP')" class="hover:underline cursor-pointer">MEMBERSHIP</button>
+        <button onclick="navigateTo('ADMIN')" class="hover:underline font-bold cursor-pointer">FOUNDER ADMIN</button>
+      </div>
+
+      <div class="text-center md:text-right text-[10px] opacity-75">
+        <p>THE ESSENCE OF TIME</p>
+        <p>GLOBAL INTELLIGENCE DECODED</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- DRAWER / MODAL 1: EDITORIAL READER & INDIVIDUAL PURCHASE              -->
+  <!-- ===================================================================== -->
+  <div id="reader-modal" class="fixed inset-0 z-50 hidden items-center justify-end bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-xl h-full bg-white text-[#080808] overflow-y-auto shadow-2xl flex flex-col justify-between p-6 sm:p-10">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-[#E5E5E5]">
+          <span id="reader-badge" class="px-2.5 py-1 bg-[#080808] text-white font-mono text-[10px] uppercase tracking-[0.18em]">
+            EDITION
+          </span>
+          <button onclick="closeReader()" class="p-2 hover:bg-[#F3F3F3] rounded-full cursor-pointer" aria-label="Close Reader">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div id="reader-visual" class="w-full h-52 bg-[#F4F4F4] my-6 flex items-center justify-center border border-[#E5E5E5] overflow-hidden">
+          <!-- Cover SVG or Grayscale Image -->
+        </div>
+
+        <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#666666] mb-2">
+          <span id="reader-meta">KRS-001 &bull; STRATEGY</span>
+        </div>
+
+        <h2 id="reader-title" class="font-serif text-2xl sm:text-3xl font-semibold text-[#080808] leading-tight">
+          Title
+        </h2>
+
+        <p id="reader-subtitle" class="text-sm text-[#525252] mt-3 pb-5 border-b border-[#EBEBEB] leading-relaxed">
+          Subtitle
+        </p>
+
+        <div id="reader-content-area" class="mt-6 space-y-4 text-sm text-[#1F1F1F] leading-relaxed">
+          <!-- Full text if unlocked, or executive abstract if locked -->
+        </div>
+      </div>
+
+      <div id="reader-footer-actions" class="mt-8 pt-6 border-t border-[#080808] bg-[#FAFAFA] p-5">
+        <!-- Populated dynamically based on user access -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: LOGIN / SIGN UP MODAL                                        -->
+  <!-- ===================================================================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-[#080808] text-white border border-[#2E2E2E] p-7 sm:p-9 shadow-2xl relative">
+      <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-[#8A8A8A] hover:text-white cursor-pointer">
+        &#10005;
+      </button>
+
+      <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8A8A8A]">KAIROS MEMBER PORTAL</p>
+      <h3 class="font-serif text-2xl font-semibold mt-1">Sign In or Create Account</h3>
+      <p class="text-xs text-[#A3A3A3] mt-1.5">
+        Access your News briefings, Books, Case Studies, and Membership credentials.
+      </p>
+
+      <form onsubmit="handleAuthSubmit(event)" class="mt-6 space-y-4">
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-[#A3A3A3] mb-1">EMAIL ADDRESS</label>
+          <input
+            id="auth-email"
+            type="email"
+            required
+            placeholder="you@domain.com"
+            class="w-full px-3.5 py-2.5 bg-[#121212] border border-[#2E2E2E] focus:border-white text-sm text-white outline-none"
+          />
+        </div>
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-[#A3A3A3] mb-1">PASSWORD OR ACCESS CODE</label>
+          <input
+            id="auth-password"
+            type="password"
+            required
+            value="••••••••••••"
+            class="w-full px-3.5 py-2.5 bg-[#121212] border border-[#2E2E2E] focus:border-white text-sm text-white outline-none"
+          />
+        </div>
+        <button type="submit" class="w-full py-3 bg-white text-[#080808] hover:bg-[#E5E5E5] font-mono text-xs font-bold uppercase tracking-[0.15em] cursor-pointer">
+          CONTINUE TO KAIROS &rarr;
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-[#222222]">
+        <p class="font-mono text-[10px] uppercase tracking-wider text-[#8A8A8A] mb-2">INSTANT DEMO ACCOUNTS:</p>
+        <div class="space-y-2 text-xs font-mono">
+          <button type="button" onclick="loginDemoUser('sarah.jenkins@domain.com', 'ULTIMATE')" class="w-full text-left px-3 py-2 border border-[#262626] hover:border-white flex justify-between cursor-pointer">
+            <span>sarah.jenkins@domain.com</span>
+            <span class="text-white font-bold">ULTIMATE</span>
+          </button>
+          <button type="button" onclick="loginDemoUser('david.chen@ventures.io', 'PRO')" class="w-full text-left px-3 py-2 border border-[#262626] hover:border-white flex justify-between cursor-pointer">
+            <span>david.chen@ventures.io</span>
+            <span class="text-[#A3A3A3]">PRO ($9)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: RAZORPAY CHECKOUT SIMULATION MODAL                           -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white text-[#080808] border-2 border-[#080808] shadow-2xl overflow-hidden">
+      <div class="bg-[#080808] text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A3A3A3]">RAZORPAY GLOBAL GATEWAY</p>
+          <p id="checkout-item-name" class="text-sm font-semibold mt-0.5">ULTIMATE Membership</p>
+        </div>
+        <button onclick="closeCheckoutModal()" class="text-[#A3A3A3] hover:text-white cursor-pointer">&#10005;</button>
+      </div>
+
+      <form onsubmit="completeSimulatedPayment(event)" class="p-6 space-y-4">
+        <div class="p-4 bg-[#F4F4F4] border border-[#DCDCDC] flex items-center justify-between">
+          <span class="font-mono text-xs uppercase text-[#525252]">AMOUNT DUE</span>
+          <span id="checkout-amount-display" class="font-mono text-2xl font-bold text-[#080808]">$17</span>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] font-bold uppercase tracking-wider mb-1">SUBSCRIBER EMAIL *</label>
+          <input
+            id="checkout-email-input"
+            type="email"
+            required
+            placeholder="executive@company.com"
+            class="w-full px-3.5 py-2.5 border-2 border-[#080808] text-sm outline-none"
+          />
+        </div>
+
+        <div class="p-3 bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-[11px] text-[#525252]">
+          TEST CARD: 4111 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 1111 &bull; INSTANT ACCESS UNLOCK
+        </div>
+
+        <button type="submit" class="w-full py-3.5 bg-[#080808] text-white hover:bg-[#262626] font-mono text-xs font-bold uppercase tracking-[0.15em] cursor-pointer">
+          PAY &amp; UNLOCK IMMEDIATELY &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="px-5 py-3 bg-[#080808] text-white border border-[#333333] font-mono text-[11px] uppercase tracking-[0.14em] shadow-2xl flex items-center space-x-3">
+      <span class="w-2 h-2 rounded-full bg-white"></span>
+      <span id="toast-msg">Notification</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & DATA                                              -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. News Dispatches Data
+    const newsDispatches = {
+      'news-cover': {
+        id: 'news-cover',
+        code: 'COVER STORY',
+        category: 'GLOBAL INTELLIGENCE',
+        title: 'THE GREAT REALIGNMENT — GLOBAL TRADE, POWER & CAPITAL IN MOTION',
+        subtitle: 'More than news — the architecture of events. Deep structural briefings for builders, investors, and aspirants.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80',
+        abstract: 'Multilateral supply chains are actively decentralizing into regional trade corridors. Capital flows are shifting toward strategic manufacturing hubs in India, Vietnam, and Mexico while central banks hedge long-term currency volatility.',
+        fullBody: 'Over the past twenty-four months, sovereign industrial policy has superseded pure cost-arbitrage as the primary driver of cross-border capital expenditure. Shipping routes through the Red Sea, Strait of Malacca, and Panama Canal now carry explicit geopolitical risk premiums. For founders and capital allocators, the strategic imperative is clear: build redundant regional distribution nodes and price contracts against sovereign currency dispersion.'
+      },
+      'news-01': {
+        id: 'news-01',
+        code: '01 / POWER & POLICY',
+        category: 'TRADE & GEOPOLITICS',
+        title: 'THE STRAIT OF COMPETITION: HOW NEW MARITIME TRADE CORRIDORS REDRAW GLOBAL INFLUENCE',
+        subtitle: 'Sovereign port infrastructure and naval chokepoint economics across the Indo-Pacific.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=900&q=80',
+        abstract: 'Analysis of maritime transit corridors, deep-water port concessions, and bilateral customs treaties reshaping Eurasian and Indo-Pacific trade flows.',
+        fullBody: 'Nearly one-third of global container volume transits narrow maritime straits vulnerable to regional friction. New rail-sea hybrid corridors linking South Asia, the Gulf Cooperation Council, and Mediterranean ports are compressing transit times by up to 40% while insulating freight from single-chokepoint disruptions.'
+      },
+      'news-011': {
+        id: 'news-011',
+        code: '01.1 / DEFENSE & ALLIANCES',
+        category: 'SEMICONDUCTORS',
+        title: 'The New Semiconductor Shield Across the Indo-Pacific',
+        subtitle: 'Foundry subsidies, packaging hubs, and export-control alignment.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80',
+        abstract: 'Coordinated capital commitments are establishing assembly, testing, and packaging ecosystems across allied Indo-Pacific economies.',
+        fullBody: 'Beyond front-end lithography, back-end packaging and specialty substrate manufacturing have become decisive strategic moats. Sovereign co-investment vehicles are accelerating domestic fab construction to secure long-term compute autonomy.'
+      },
+      'news-012': {
+        id: 'news-012',
+        code: '01.2 / FEDERAL MANDATES',
+        category: 'MONETARY POLICY',
+        title: 'Fiscal Policy Adjustments & Central Bank Rate Shifts',
+        subtitle: 'Navigating higher-for-longer sovereign debt issuance.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80',
+        abstract: 'Central banks balance sticky services inflation against record sovereign refinancing schedules.',
+        fullBody: 'With sovereign debt-to-GDP ratios at multi-decade highs across G7 economies, treasury issuance calendars are exerting upward pressure on term premiums regardless of short-term policy rate cuts.'
+      },
+      'news-013': {
+        id: 'news-013',
+        code: '01.3 / TRADE BARRIERS',
+        category: 'SUPPLY CHAINS',
+        title: 'Cross-Border Tariffs and Regional Supply Chain Moats',
+        subtitle: 'Rules-of-origin compliance becomes a competitive advantage.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80',
+        abstract: 'Targeted tariff schedules are accelerating nearshoring and friend-shoring across industrial components.',
+        fullBody: 'Enterprises that localized tier-one component sourcing early are capturing margin expansion as tariff walls penalize single-country assembly models.'
+      },
+      'news-021': {
+        id: 'news-021',
+        code: '02 / CAPITAL & MARKETS',
+        category: 'MARKETS',
+        title: 'Macro Bond Yields & The New Credit Cycle',
+        subtitle: 'Institutional positioning across duration and investment-grade credit.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80',
+        abstract: 'Real yields remain positive across the curve, rewarding cash-generative enterprises over leveraged growth.',
+        fullBody: 'Private credit and institutional bond desks are demanding stricter covenants and higher equity cushions as refinancing walls approach.'
+      },
+      'news-022': {
+        id: 'news-022',
+        code: '02 / CAPITAL & MARKETS',
+        category: 'BANKING',
+        title: 'Reserve Requirements & Digital Sovereign Currencies',
+        subtitle: 'Wholesale cross-border settlement rails enter live pilot phases.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=600&q=80',
+        abstract: 'Central bank wholesale settlement networks are reducing cross-border FX settlement friction.',
+        fullBody: 'Multi-CBDC bridges allow commercial banks to settle bilateral trade invoices in seconds rather than days.'
+      },
+      'news-023': {
+        id: 'news-023',
+        code: '02 / CAPITAL & MARKETS',
+        category: 'ETFs & INDEXES',
+        title: 'Institutional Capital Swelling in Commodity Funds',
+        subtitle: 'Grid electrification and data-center power demand drive hard-asset inflows.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80',
+        abstract: 'Copper, uranium, and grid infrastructure ETFs see sustained institutional allocation.',
+        fullBody: 'Hyperscale AI data centers require gigawatt-scale baseload power, tightening physical supply balances across industrial metals.'
+      },
+      'news-024': {
+        id: 'news-024',
+        code: '02 / CAPITAL & MARKETS',
+        category: 'FOREX',
+        title: 'Currency Fluctuations: The Dollar Index Resilience vs Emerging Markets',
+        subtitle: 'Carry trade dynamics and sovereign reserve buffers.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80',
+        abstract: 'Emerging Asian central banks deploy active FX smoothing while maintaining domestic growth.',
+        fullBody: 'Economies with strong domestic consumption and high FX reserve coverage are outperforming external-deficit peers.'
+      },
+      'news-03': {
+        id: 'news-03',
+        code: '03 / BUILDERS & MANIA',
+        category: 'CORPORATE ARCHITECTURE',
+        title: 'REVERSE ENGINEERING THE ₹500M UNIT ECONOMICS PLAYBOOK',
+        subtitle: 'How Moats Are Built in High-Friction Markets.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80',
+        abstract: 'Detailed breakdown of CAC payback compression, 74% gross margin architecture, and lean solo-operator scale.',
+        fullBody: 'High-performing digital enterprises eliminate middle-management drag by pairing automated billing, edge delivery, and high-trust editorial distribution.'
+      },
+      'news-031': {
+        id: 'news-031',
+        code: '03.1 / M&A TRACKER',
+        category: 'SOVEREIGN CAPITAL',
+        title: 'Sovereign Wealth Funds Accelerating AI Infrastructure Acquisitions',
+        subtitle: 'Direct equity stakes in compute clusters and power utilities.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=600&q=80',
+        abstract: 'Sovereign funds treat compute capacity as national utility infrastructure.',
+        fullBody: 'Long-horizon sovereign capital is underwriting multi-billion-dollar data center campuses with dedicated renewable and nuclear power.'
+      },
+      'news-032': {
+        id: 'news-032',
+        code: '03.2 / FOUNDER DEBRIEF',
+        category: 'LUXURY ECONOMICS',
+        title: 'The Unit Economics of Luxury Margin Expansion',
+        subtitle: 'Why pricing power beats volume discounting.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80',
+        abstract: 'Controlled scarcity and direct customer relationships protect operating margins across cycles.',
+        fullBody: 'Brands that own their customer relationship directly retain full pricing integrity and superior lifetime value.'
+      },
+      'news-033': {
+        id: 'news-033',
+        code: '03.3 / VENTURE MANIA',
+        category: 'ENTERPRISE CAPEX',
+        title: 'Enterprise AI vs Legacy Tech Capex Cycles',
+        subtitle: 'Where CIO budgets are actually reallocating.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80',
+        abstract: 'Workflow automation with measurable ROI captures budget from shelfware SaaS renewals.',
+        fullBody: 'Enterprise buyers are consolidating vendor sprawl in favor of high-leverage intelligence platforms.'
+      },
+      'news-041': {
+        id: 'news-041',
+        code: '04.1 / PASSPORT MIGRATION',
+        category: 'WEALTH MOBILITY',
+        title: 'Golden Visas & Wealth Relocation Hubs',
+        subtitle: 'Where globally mobile founders are establishing tax and family residency.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80',
+        abstract: 'Jurisdictions offering predictable tax regimes, air connectivity, and security lead net millionaire inflows.',
+        fullBody: 'Global capital mobility continues to accelerate toward hubs combining rule of law with entrepreneurial agility.'
+      },
+      'news-042': {
+        id: 'news-042',
+        code: '04.2 / STATUS ECONOMY',
+        category: 'CONSUMER PSYCHOLOGY',
+        title: 'The Psychology Behind Luxury Brand Pricing Resilience',
+        subtitle: 'Heritage storytelling and scarcity signaling.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80',
+        abstract: 'True luxury decouples price from utility by anchoring on craft, provenance, and exclusivity.',
+        fullBody: 'High-net-worth consumers gravitate toward timeless authority rather than seasonal trends.'
+      },
+      'news-043': {
+        id: 'news-043',
+        code: '04.3 / CELEBRITY HOLDINGS',
+        category: 'VENTURE STRUCTURE',
+        title: 'How Athletic & Cultural Icons Structure Holding Ventures',
+        subtitle: 'Equity-for-distribution models replacing traditional endorsements.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80',
+        abstract: 'Modern cultural icons build multi-brand holding companies with permanent equity ownership.',
+        fullBody: 'By pairing cultural reach with operational co-founders, icon-led ventures achieve rapid consumer adoption.'
+      },
+      'news-044': {
+        id: 'news-044',
+        code: '04.4 / EXPLORATION & CURIOSITY',
+        category: 'TRAVEL NODES',
+        title: 'The Remote High-Value Travel Nodes of 2027',
+        subtitle: 'Private aviation corridors and low-density retreats.',
+        tierRequired: 'PRO',
+        image: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80',
+        abstract: 'Discerning travelers prioritize privacy, architectural rigor, and unhurried immersion.',
+        fullBody: 'Emerging hospitality destinations focus on low room counts and deep cultural authenticity.'
+      }
+    };
+
+    // 2. BOOKS Catalog (3D Shelf + Studio Grid)
+    const booksCatalog = [
+      {
+        id: 'bk-01',
+        section: 'BOOKS',
+        code: 'BK-001',
+        title: 'The Sovereign Individual — Distilled',
+        shortTitle: 'Sovereign Individual',
+        genre: 'Strategy',
+        year: '2024',
+        readTime: '14 MIN READ',
+        priceUsd: 24,
+        spineBg: '#121212',
+        spineText: '#FFFFFF',
+        subtitle: 'Key mental models on digital capital, nation-state leverage, and asymmetric mobility.',
+        abstract: 'Written decades before remote-first global enterprises, this seminal work accurately predicted the erosion of geographic monopolies and the rise of borderless intellectual capital.',
+        fullBody: 'Core Takeaways: (1) Information technology reduces the return to physical coercion and increases the return to specialized knowledge. (2) Solo creators can now command global distribution once restricted to multinationals. (3) Diversifying jurisdiction, currency exposure, and digital assets protects long-term autonomy.',
+        svgType: 'concentric'
+      },
+      {
+        id: 'bk-02',
+        section: 'BOOKS',
+        code: 'BK-002',
+        title: 'Zero to One — Monopoly Economics',
+        shortTitle: 'Zero to One',
+        genre: 'Strategy',
+        year: '2024',
+        readTime: '12 MIN READ',
+        priceUsd: 24,
+        spineBg: '#EAEAEA',
+        spineText: '#080808',
+        subtitle: 'Peter Thiel’s framework on escaping competition through proprietary technology and category creation.',
+        abstract: 'Competition destroys profits. This executive synthesis extracts the seven decisive questions every founder and investor must validate before committing capital.',
+        fullBody: 'Core Takeaways: (1) Start by dominating a small, specific niche before expanding into adjacent markets. (2) Proprietary technology must be at least 10x better than the closest substitute. (3) Distribution is just as critical as product engineering.',
+        svgType: 'orbit'
+      },
+      {
+        id: 'bk-03',
+        section: 'BOOKS',
+        code: 'BK-003',
+        title: 'Influence & Persuasion Architecture',
+        shortTitle: 'Influence Engine',
+        genre: 'Marketing',
+        year: '2025',
+        readTime: '15 MIN READ',
+        priceUsd: 29,
+        spineBg: '#2B2B2B',
+        spineText: '#FFFFFF',
+        subtitle: 'Ethical behavioral triggers, social proof mechanics, and authority positioning in high-ticket sales.',
+        abstract: 'A forensic breakdown of how human decision-making relies on cognitive shortcuts—and how ethical leaders structure trust, scarcity, and commitment.',
+        fullBody: 'Core Takeaways: (1) Authority and verified track records eliminate buyer hesitation before a sales conversation begins. (2) Scarcity must be genuine—such as limited cohort seats—to preserve long-term brand equity. (3) Reciprocity through high-value free intelligence builds enduring customer loyalty.',
+        svgType: 'bars'
+      },
+      {
+        id: 'bk-04',
+        section: 'BOOKS',
+        code: 'BK-004',
+        title: 'Never Split the Difference — Executive Field Guide',
+        shortTitle: 'Tactical Empathy',
+        genre: 'Soft Skills',
+        year: '2025',
+        readTime: '11 MIN READ',
+        priceUsd: 22,
+        spineBg: '#8C8C8C',
+        spineText: '#080808',
+        subtitle: 'Tactical empathy, calibrated questions, and high-stakes boardroom negotiation techniques.',
+        abstract: 'Why traditional rational bargaining fails under pressure—and how mirroring, labeling, and calibrated "How" questions unlock hidden leverage.',
+        fullBody: 'Core Takeaways: (1) Replace aggressive demands with calibrated questions ("How am I supposed to do that?") that force the counterparty to solve your constraint. (2) Labeling negative emotions diffuses tension immediately. (3) Never settle for a mediocre compromise when asymmetric value can be uncovered.',
+        svgType: 'pillars'
+      },
+      {
+        id: 'bk-05',
+        section: 'BOOKS',
+        code: 'BK-005',
+        title: 'Positioning: The Battle for Your Mind',
+        shortTitle: 'Mind Positioning',
+        genre: 'Marketing',
+        year: '2026',
+        readTime: '13 MIN READ',
+        priceUsd: 27,
+        spineBg: '#080808',
+        spineText: '#FFFFFF',
+        subtitle: 'Owning a singular mental category in an over-communicated global marketplace.',
+        abstract: 'In a world saturated with information, buyers only remember the #1 brand in a defined category. Learn how to reframe your category so you stand alone.',
+        fullBody: 'Core Takeaways: (1) Do not compete head-on against an entrenched giant; create a new sub-category where your architecture is the default standard. (2) Simplicity of message beats feature complexity every time.',
+        svgType: 'bauhaus'
+      },
+      {
+        id: 'bk-06',
+        section: 'BOOKS',
+        code: 'BK-006',
+        title: 'Crucial Conversations & Executive Composure',
+        shortTitle: 'Executive Composure',
+        genre: 'Soft Skills',
+        year: '2026',
+        readTime: '10 MIN READ',
+        priceUsd: 22,
+        spineBg: '#D4D4D4',
+        spineText: '#080808',
+        subtitle: 'Maintaining clarity, psychological safety, and decisive authority when stakes are highest.',
+        abstract: 'A practical manual for founders and leaders navigating investor friction, partner misalignment, and high-pressure crises.',
+        fullBody: 'Core Takeaways: (1) Separate facts from emotional narratives before speaking. (2) Establish mutual purpose first so difficult feedback is received constructively.',
+        svgType: 'monolith'
+      }
+    ];
+
+    // 3. CASE STUDIES Catalog (Identical 3D Shelf + Studio Grid Layout, Distinct Content)
+    const caseStudiesCatalog = [
+      {
+        id: 'cs-01',
+        section: 'CASE STUDIES',
+        code: 'CS-001',
+        title: 'LVMH & The Scarcity Margin Engine',
+        shortTitle: 'LVMH Scarcity',
+        genre: 'Marketing',
+        year: '2024',
+        readTime: '18 MIN READ',
+        priceUsd: 35,
+        spineBg: '#080808',
+        spineText: '#FFFFFF',
+        subtitle: 'How vertical integration and zero-discount allocation protect 70%+ gross margins across cycles.',
+        abstract: 'Unlike mass-market retail, luxury conglomerates engineer desire by deliberately constraining supply while raising price floors. We dissect the balance-sheet mechanics behind heritage brand stewardship.',
+        fullBody: 'Case Breakdown: (1) Controlled distribution eliminates third-party markdown erosion. (2) Heritage craftsmanship storytelling justifies multi-decade pricing power. (3) Cash-flow from flagship maisons funds counter-cyclical acquisitions.',
+        svgType: 'monolith'
+      },
+      {
+        id: 'cs-02',
+        section: 'CASE STUDIES',
+        code: 'CS-002',
+        title: 'Sovereign Capital & Semiconductor Chokepoints',
+        shortTitle: 'Chip Chokepoints',
+        genre: 'Strategy',
+        year: '2025',
+        readTime: '19 MIN READ',
+        priceUsd: 39,
+        spineBg: '#EAEAEA',
+        spineText: '#080808',
+        subtitle: 'Inside the $400B global foundry race and the geopolitical moat of extreme ultraviolet lithography.',
+        abstract: 'Semiconductors have replaced crude oil as the decisive strategic asset of the modern economy. This dossier maps capital expenditure moats and single-source bottlenecks.',
+        fullBody: 'Case Breakdown: (1) Leading-edge fab capex exceeds $20B per facility, creating a natural oligopoly. (2) Sovereign subsidies are reshaping geographic concentration across East Asia, North America, and Europe.',
+        svgType: 'bauhaus'
+      },
+      {
+        id: 'cs-03',
+        section: 'CASE STUDIES',
+        code: 'CS-003',
+        title: 'The Solo Sovereign Enterprise at $1M+/Month',
+        shortTitle: 'Solo $1M+ Engine',
+        genre: 'Strategy',
+        year: '2025',
+        readTime: '16 MIN READ',
+        priceUsd: 39,
+        spineBg: '#2B2B2B',
+        spineText: '#FFFFFF',
+        subtitle: 'Architectural teardown of a zero-ops digital intelligence business serving 100,000+ paid subscribers.',
+        abstract: 'How edge CDN routing, automated payment webhooks, and zero-egress R2 storage allow a single founder to run global operations with sub-50ms latency.',
+        fullBody: 'Case Breakdown: (1) Decoupling content creation from server maintenance frees 90% of founder bandwidth. (2) Automated webhook reconciliation and self-service billing reduce support tickets by 85%.',
+        svgType: 'grid'
+      },
+      {
+        id: 'cs-04',
+        section: 'CASE STUDIES',
+        code: 'CS-004',
+        title: 'Apple & Hermes: Co-Branding Without Dilution',
+        shortTitle: 'Apple x Hermes',
+        genre: 'Marketing',
+        year: '2025',
+        readTime: '14 MIN READ',
+        priceUsd: 29,
+        spineBg: '#8C8C8C',
+        spineText: '#080808',
+        subtitle: 'How two category icons merged Silicon Valley scale with Parisian craftsmanship.',
+        abstract: 'Most brand collaborations dilute exclusivity. Examine the strict packaging, retail placement, and pricing guardrails that made this partnership mutually accretive.',
+        fullBody: 'Case Breakdown: (1) Shared obsession with material minimalism and industrial design. (2) Strictly curated distribution channels prevented mass-market overexposure.',
+        svgType: 'diagonal'
+      },
+      {
+        id: 'cs-05',
+        section: 'CASE STUDIES',
+        code: 'CS-005',
+        title: 'Turnaround Leadership at Satya Nadella’s Microsoft',
+        shortTitle: 'Cultural Pivot',
+        genre: 'Soft Skills',
+        year: '2026',
+        readTime: '17 MIN READ',
+        priceUsd: 32,
+        spineBg: '#121212',
+        spineText: '#FFFFFF',
+        subtitle: 'Shifting a 100,000-person enterprise from internal silos to a "learn-it-all" growth culture.',
+        abstract: 'Strategic pivots fail without leadership empathy and incentive alignment. A study of executive communication and cultural transformation.',
+        fullBody: 'Case Breakdown: (1) Replacing internal zero-sum stack ranking with cross-division collaboration. (2) Communicating a clear, unifying mission ("mobile-first, cloud-first") across every leadership tier.',
+        svgType: 'concentric'
+      },
+      {
+        id: 'cs-06',
+        section: 'CASE STUDIES',
+        code: 'CS-006',
+        title: 'Nordic Sovereign Wealth Endowment Playbook',
+        shortTitle: 'Nordic Endowment',
+        genre: 'Strategy',
+        year: '2026',
+        readTime: '15 MIN READ',
+        priceUsd: 35,
+        spineBg: '#D4D4D4',
+        spineText: '#080808',
+        subtitle: 'How a $1.7 trillion fund executes contrarian rebalancing and ultra-low-cost internal management.',
+        abstract: 'An institutional look inside the world’s largest single sovereign investor—examining its rules-based discipline and corporate governance standards.',
+        fullBody: 'Case Breakdown: (1) Strict adherence to equity/fixed-income bands forces buying during market panics. (2) Transparent public reporting builds enduring institutional trust.',
+        svgType: 'pillars'
+      }
+    ];
+
+    // 4. Subscriber Records (Admin Portal Ledger)
+    const subscriberRecords = [
+      { email: 'sarah.jenkins@domain.com', access: 'ULTIMATE ($17/mo)', status: 'ACTIVE' },
+      { email: 'david.chen@ventures.io', access: 'PRO ($9/mo)', status: 'ACTIVE' },
+      { email: 'elena.rostova@consulting.com', access: 'Individual: LVMH Scarcity Engine', status: 'PAID & UNLOCKED' },
+      { email: 'marcus.vance@growth.org', access: 'ULTIMATE Annual ($14/mo)', status: 'ACTIVE' },
+      { email: 'amina.diallo@edu.net', access: 'ULTIMATE ($17/mo)', status: 'ACTIVE' },
+      { email: 'james.k@fintech.com', access: 'Individual: Sovereign Individual', status: 'PAID & UNLOCKED' },
+      { email: 'rachel.wu@agency.co', access: 'PRO ($9/mo)', status: 'ACTIVE' }
+    ];
+
+    // 5. Global Application State
+    let appState = {
+      activeView: 'NEWS', // 'NEWS' | 'BOOKS' | 'CASE STUDIES' | 'MEMBERSHIP' | 'ADMIN'
+      activeShelfIndex: 0,
+      selectedGenre: 'ALL',
+      archiveSearch: '',
+      billingCycle: 'MONTHLY', // 'MONTHLY' | 'ANNUAL'
+      currentUserEmail: null,
+      membershipTier: null, // null | 'PRO' | 'ULTIMATE'
+      purchasedIds: new Set(),
+      savedIds: new Set(['bk-01', 'cs-01']),
+      pendingCheckout: null
+    };
+
+    // =====================================================================
+    // NAVIGATION & HEADER THEME SYNCHRONIZATION
+    // =====================================================================
+    function navigateTo(viewName) {
+      appState.activeView = viewName;
+
+      // Hide all views
+      document.getElementById('view-news').classList.add('hidden');
+      document.getElementById('view-archive').classList.add('hidden');
+      document.getElementById('view-archive').classList.remove('flex');
+      document.getElementById('view-membership').classList.add('hidden');
+      document.getElementById('view-admin').classList.add('hidden');
+
+      const header = document.getElementById('site-header');
+      const footer = document.getElementById('site-footer');
+
+      // Update Header & Footer aesthetic to match active section seamlessly
+      if (viewName === 'MEMBERSHIP') {
+        header.className = 'sticky top-0 z-40 w-full border-b transition-colors duration-200 bg-[#080808]/95 border-[#1F1F1F] text-white backdrop-blur-md';
+        footer.className = 'border-t border-[#1F1F1F] bg-[#080808] text-[#A3A3A3] py-8';
+      } else if (viewName === 'NEWS') {
+        header.className = 'sticky top-0 z-40 w-full border-b transition-colors duration-200 bg-[#F4F3EF]/95 border-[#DCDAD3] text-[#080808] backdrop-blur-md';
+        footer.className = 'border-t border-[#DCDAD3] bg-[#F4F3EF] text-[#111111] py-8';
+      } else {
+        header.className = 'sticky top-0 z-40 w-full border-b transition-colors duration-200 bg-white/95 border-[#E5E5E5] text-[#080808] backdrop-blur-md';
+        footer.className = 'border-t border-[#E5E5E5] bg-white text-[#111111] py-8';
+      }
+
+      // Highlight active nav tab
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === viewName) {
+          btn.classList.remove('border-transparent', 'opacity-65', 'opacity-70');
+          btn.classList.add('border-current', 'font-bold');
+        } else {
+          btn.classList.remove('border-current', 'font-bold');
+          btn.classList.add('border-transparent', 'opacity-65');
+        }
+      });
+
+      // Show selected view
+      if (viewName === 'NEWS') {
+        document.getElementById('view-news').classList.remove('hidden');
+      } else if (viewName === 'BOOKS' || viewName === 'CASE STUDIES') {
+        appState.activeShelfIndex = 0;
+        appState.selectedGenre = 'ALL';
+        appState.archiveSearch = '';
+        document.getElementById('archive-search').value = '';
+        const archiveEl = document.getElementById('view-archive');
+        archiveEl.classList.remove('hidden');
+        archiveEl.classList.add('flex');
+        renderArchiveView();
+      } else if (viewName === 'MEMBERSHIP') {
+        document.getElementById('view-membership').classList.remove('hidden');
+      } else if (viewName === 'ADMIN') {
+        document.getElementById('view-admin').classList.remove('hidden');
+        renderAdminTable();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =====================================================================
+    // MONOCHROME ARCHITECTURAL SVG COVER GENERATOR
+    // =====================================================================
+    function getCoverSVG(type) {
+      switch (type) {
+        case 'bauhaus':
+          return `<svg viewBox="0 0 240 240" class="w-full h-full"><rect width="240" height="240" fill="#EFEFEF"/><rect x="28" y="28" width="184" height="184" fill="none" stroke="#080808" stroke-width="1.5"/><circle cx="120" cy="120" r="56" fill="#080808"/><rect x="120" y="64" width="56" height="112" fill="#D4D4D4"/><line x1="28" y1="120" x2="212" y2="120" stroke="#080808" stroke-width="1.5"/><circle cx="92" cy="120" r="10" fill="#FFFFFF"/></svg>`;
+        case 'monolith':
+          return `<svg viewBox="0 0 240 240" class="w-full h-full"><rect width="240" height="240" fill="#141414"/><rect x="75" y="36" width="90" height="168" fill="#F4F4F4"/><rect x="92" y="54" width="56" height="132" fill="#080808"/><line x1="40" y1="204" x2="200" y2="204" stroke="#737373" stroke-width="1"/></svg>`;
+        case 'concentric':
+          return `<svg viewBox="0 0 240 240" class="w-full h-full"><rect width="240" height="240" fill="#F5F5F5"/><circle cx="120" cy="120" r="82" fill="none" stroke="#080808" stroke-width="1.5"/><circle cx="120" cy="120" r="60" fill="none" stroke="#525252" stroke-width="1.5"/><circle cx="120" cy="120" r="38" fill="#080808"/><circle cx="120" cy="120" r="12" fill="#FFFFFF"/></svg>`;
+        case 'bars':
+          return `<svg viewBox="0 0 240 240" class="w-full h-full"><rect width="240" height="240" fill="#EBEBEB"/><rect x="44" y="130" width="24" height="66" fill="#737373"/><rect x="82" y="102" width="24" height="94" fill="#404040"/><rect x="120" y="72" width="24" height="124" fill="#171717"/><rect x="158" y="42" width="24" height="154" fill="#080808"/><line x1="32" y1="196" x2="208" y2="196" stroke="#080808" stroke-width="2"/></svg>`;
+        case 'diagonal':
+          return `<svg viewBox="0 0 240 240" class="w-full h-full"><rect width="240" height="240" fill="#0D0D0D"/><polygon points="0,240 240,0 240,240" fill="#E5E5E5"/><circle cx="82" cy="82" r="26" fill="#FFFFFF"/><rect x="136" y="136" width="52" height="52" fill="#080808"/></svg>`;
+        case 'orbit':
+          return `<svg viewBox="0 0 240 240" class="w-full h-full"><rect width="240" height="240" fill="#F2F2F2"/><ellipse cx="120" cy="120" rx="88" ry="34" transform="rotate(-30 120 120)" fill="none" stroke="#080808" stroke-width="1.5"/><ellipse cx="120" cy="120" rx="88" ry="34" transform="rotate(30 120 120)" fill="none" stroke="#737373" stroke-width="1.5"/><circle cx="120" cy="120" r="22" fill="#080808"/></svg>`;
+        case 'pillars':
+          return `<svg viewBox="0 0 240 240" class="w-full h-full"><rect width="240" height="240" fill="#1A1A1A"/><rect x="46" y="48" width="22" height="144" fill="#FFFFFF"/><rect x="88" y="48" width="22" height="144" fill="#A3A3A3"/><rect x="130" y="48" width="22" height="144" fill="#525252"/><rect x="172" y="48" width="22" height="144" fill="#FFFFFF"/></svg>`;
+        default:
+          return `<svg viewBox="0 0 240 240" class="w-full h-full"><rect width="240" height="240" fill="#F4F4F4"/><path d="M60 0V240 M120 0V240 M180 0V240 M0 60H240 M0 120H240 M0 180H240" stroke="#D4D4D4" stroke-width="1"/><rect x="60" y="60" width="60" height="60" fill="#080808"/><rect x="120" y="120" width="60" height="60" fill="#525252"/><circle cx="150" cy="90" r="16" fill="#080808"/></svg>`;
+      }
+    }
+
+    // =====================================================================
+    // BOOKS & CASE STUDIES SHARED 3D ARCHIVE SHELF & STUDIO GRID
+    // =====================================================================
+    function getActiveDataset() {
+      return appState.activeView === 'CASE STUDIES' ? caseStudiesCatalog : booksCatalog;
+    }
+
+    function hasAccessToEdition(item) {
+      if (appState.membershipTier === 'ULTIMATE') return true;
+      if (appState.purchasedIds.has(item.id)) return true;
+      return false;
+    }
+
+    function renderArchiveView() {
+      const isCases = appState.activeView === 'CASE STUDIES';
+      document.getElementById('archive-eyebrow-left').textContent = isCases
+        ? 'KAIROS // STRATEGIC CASE STUDY ARCHIVE'
+        : 'KAIROS // EXECUTIVE BOOK SUMMARY ARCHIVE';
+
+      // Render Genre Tabs
+      const genres = isCases
+        ? ['ALL', 'Strategy', 'Marketing', 'Soft Skills']
+        : ['ALL', 'Strategy', 'Marketing', 'Soft Skills'];
+
+      const tabsContainer = document.getElementById('archive-genre-tabs');
+      tabsContainer.innerHTML = genres.map(g => {
+        const active = appState.selectedGenre === g;
+        const label = g === 'ALL' ? (isCases ? 'All Case Studies' : 'All Books') : g;
+        return `
+          <button
+            onclick="setArchiveGenre('${g}')"
+            class="text-xs uppercase tracking-[0.14em] pb-1 whitespace-nowrap cursor-pointer transition-colors ${
+              active
+                ? 'font-semibold text-[#080808] border-b-2 border-[#080808]'
+                : 'font-medium text-[#737373] hover:text-[#080808]'
+            }"
+          >
+            ${label}
+          </button>
+        `;
+      }).join('');
+
+      renderShelf();
+      renderArchiveGrid();
+    }
+
+    function renderShelf() {
+      const items = getActiveDataset();
+      if (appState.activeShelfIndex >= items.length) appState.activeShelfIndex = 0;
+
+      const track = document.getElementById('shelf-track');
+      track.innerHTML = '';
+
+      items.forEach((item, idx) => {
+        const distance = Math.abs(idx - appState.activeShelfIndex);
+        const isSelected = idx === appState.activeShelfIndex;
+
+        let responsiveVisibility = 'flex';
+        if (distance > 4) responsiveVisibility = 'hidden xl:flex';
+        else if (distance > 3) responsiveVisibility = 'hidden lg:flex';
+        else if (distance > 2) responsiveVisibility = 'hidden sm:flex';
+
+        if (isSelected) {
+          const coverCard = document.createElement('div');
+          coverCard.onclick = () => openArchiveReader(item.id);
+          coverCard.className = 'spine-item relative w-[210px] h-[210px] sm:w-[250px] sm:h-[250px] mx-2 sm:mx-4 shadow-[0_24px_45px_rgba(0,0,0,0.45)] border border-black/20 cursor-pointer group flex-shrink-0 bg-white overflow-hidden';
+          coverCard.innerHTML = `
+            <div class="w-full h-full relative">
+              ${getCoverSVG(item.svgType)}
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between font-mono text-[9px] tracking-[0.16em] uppercase px-2 py-1 bg-white/90 text-[#080808]">
+                <span>${item.code}</span>
+                <span>${item.year}</span>
+              </div>
+              <div class="absolute bottom-0 inset-x-0 bg-[#080808]/92 text-white px-3.5 py-2.5 flex items-center justify-between">
+                <span class="text-[11px] font-medium tracking-wide truncate pr-2">${item.shortTitle}</span>
+                <span class="font-mono text-[9px] uppercase tracking-widest text-[#A3A3A3] shrink-0">OPEN &rarr;</span>
+              </div>
+            </div>
+          `;
+          track.appendChild(coverCard);
+        } else {
+          const heightClass = distance === 1 ? 'h-[206px] sm:h-[244px]' : distance === 2 ? 'h-[200px] sm:h-[238px]' : 'h-[194px] sm:h-[232px]';
+          const spine = document.createElement('button');
+          spine.onclick = () => {
+            appState.activeShelfIndex = idx;
+            renderShelf();
+          };
+          spine.style.backgroundColor = item.spineBg;
+          spine.style.color = item.spineText;
+          spine.className = `spine-item ${responsiveVisibility} ${heightClass} w-8 sm:w-10 md:w-11 flex-col items-center justify-between py-3 px-1 shadow-[4px_8px_18px_rgba(0,0,0,0.3)] border-x border-black/15 cursor-pointer flex-shrink-0 relative overflow-hidden`;
+          spine.innerHTML = `
+            <span class="w-1.5 h-1.5 rounded-full opacity-75 shrink-0" style="background-color: ${item.spineText}"></span>
+            <span class="font-mono text-[8px] tracking-widest opacity-60 my-1">${item.code.split('-')[1]}</span>
+            <span class="writing-vertical text-[10px] sm:text-[11px] font-medium tracking-[0.12em] uppercase truncate max-h-[135px] opacity-90">${item.shortTitle}</span>
+            <span class="font-mono text-[7px] uppercase tracking-widest opacity-50 mt-1">${item.year.slice(2)}</span>
+          `;
+          track.appendChild(spine);
+        }
+      });
+
+      const current = items[appState.activeShelfIndex];
+      const unlocked = hasAccessToEdition(current);
+      document.getElementById('shelf-top-code').textContent = current.code;
+      document.getElementById('shelf-top-short').textContent = current.shortTitle.toUpperCase();
+      document.getElementById('shelf-meta-code').textContent = `${current.code} — ${current.genre.toUpperCase()}`;
+      document.getElementById('shelf-meta-title').textContent = current.title;
+      document.getElementById('shelf-meta-sub').textContent = unlocked
+        ? 'UNLOCKED IN YOUR ACCOUNT • CLICK COVER TO READ'
+        : `Included in ULTIMATE ($17/mo) or $${current.priceUsd} Individual Purchase`;
+
+      renderTimeline(items.length);
+    }
+
+    function stepShelf(dir) {
+      const items = getActiveDataset();
+      appState.activeShelfIndex = (appState.activeShelfIndex + dir + items.length) % items.length;
+      renderShelf();
+    }
+
+    function renderTimeline(itemCount) {
+      const container = document.getElementById('timeline-ticks');
+      container.innerHTML = '';
+      const totalTicks = 72;
+      const activeTick = Math.round((appState.activeShelfIndex / Math.max(1, itemCount - 1)) * (totalTicks - 1));
+
+      for (let i = 0; i < totalTicks; i++) {
+        const tick = document.createElement('div');
+        const dist = Math.abs(i - activeTick);
+        let h = i % 6 === 0 ? 'h-4' : 'h-2';
+        let c = 'bg-[#7A7A78]';
+        if (dist === 0) { h = 'h-7'; c = 'bg-[#080808]'; }
+        else if (dist === 1) { h = 'h-5'; c = 'bg-[#2B2B2B]'; }
+        else if (dist === 2) { h = 'h-3.5'; c = 'bg-[#525252]'; }
+
+        tick.className = `w-[2px] ${h} ${c} transition-all duration-200`;
+        tick.onclick = () => {
+          appState.activeShelfIndex = Math.round((i / (totalTicks - 1)) * (itemCount - 1));
+          renderShelf();
+        };
+        container.appendChild(tick);
+      }
+    }
+
+    function setArchiveGenre(genre) {
+      appState.selectedGenre = genre;
+      renderArchiveView();
+    }
+
+    function handleArchiveSearch(val) {
+      appState.archiveSearch = val;
+      renderArchiveGrid();
+    }
+
+    function renderArchiveGrid() {
+      const items = getActiveDataset();
+      const q = appState.archiveSearch.toLowerCase().trim();
+      const filtered = items.filter(item => {
+        const matchGenre = appState.selectedGenre === 'ALL' || item.genre === appState.selectedGenre;
+        const matchQ =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.subtitle.toLowerCase().includes(q) ||
+          item.genre.toLowerCase().includes(q) ||
+          item.code.toLowerCase().includes(q);
+        return matchGenre && matchQ;
+      });
+
+      document.getElementById('archive-results-label').textContent =
+        `Showing ${filtered.length} ${appState.activeView === 'CASE STUDIES' ? 'Case Studies' : 'Books'}`;
+
+      const grid = document.getElementById('archive-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center border border-[#E5E5E5] bg-[#FAFAFA]">
+            <p class="font-mono text-xs uppercase tracking-wider text-[#525252]">No matching editions found.</p>
+            <button onclick="setArchiveGenre('ALL')" class="mt-3 px-4 py-2 bg-[#080808] text-white font-mono text-[10px] uppercase cursor-pointer">Reset Filter</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const unlocked = hasAccessToEdition(item);
+        const isSaved = appState.savedIds.has(item.id);
+        return `
+          <article onclick="if(!event.target.closest('.bm-btn')) openArchiveReader('${item.id}')" class="editorial-card group flex flex-col cursor-pointer">
+            <div class="relative w-full aspect-square bg-[#F4F4F4] border border-[#EBEBEB] group-hover:border-[#080808] transition-colors overflow-hidden mb-4 flex items-center justify-center p-10 sm:p-12">
+              <div class="w-full h-full shadow-[0_14px_30px_rgba(0,0,0,0.12)] group-hover:scale-[1.03] transition-transform duration-500">
+                ${getCoverSVG(item.svgType)}
+              </div>
+              <span class="absolute top-3.5 left-3.5 font-mono text-[10px] tracking-[0.16em] text-[#525252] uppercase">
+                ${item.code}
+              </span>
+              <button
+                onclick="toggleBookmark('${item.id}')"
+                aria-label="Bookmark"
+                class="bm-btn absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white border border-[#E5E5E5] hover:border-[#080808] flex items-center justify-center shadow-sm cursor-pointer"
+              >
+                <svg class="w-4 h-4 ${isSaved ? 'fill-[#080808] text-[#080808]' : 'fill-none text-[#080808]'}" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="flex flex-col flex-grow">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-[#080808]">
+                  ${item.genre}
+                </span>
+                <span class="font-mono text-[10px] text-[#8A8A8A]">${item.readTime}</span>
+              </div>
+
+              <h3 class="text-base font-semibold text-[#080808] tracking-tight group-hover:underline underline-offset-4 mb-1">
+                ${item.title}
+              </h3>
+
+              <p class="text-xs text-[#666666] line-clamp-2 leading-relaxed mb-3">
+                ${item.subtitle}
+              </p>
+
+              <div class="mt-auto pt-1 flex items-center justify-between">
+                <span class="font-mono text-xs font-semibold text-[#080808]">
+                  ${unlocked ? 'UNLOCKED IN ACCOUNT' : `$${item.priceUsd} Individual / ULTIMATE`}
+                </span>
+                <span class="text-[11px] font-medium text-[#080808]">
+                  ${unlocked ? 'Read &rarr;' : 'Inspect &rarr;'}
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateSavedBadges();
+    }
+
+    function toggleBookmark(id) {
+      if (appState.savedIds.has(id)) {
+        appState.savedIds.delete(id);
+        showToast('Removed from saved list');
+      } else {
+        appState.savedIds.add(id);
+        showToast('Saved to reading list');
+      }
+      updateSavedBadges();
+      renderArchiveGrid();
+    }
+
+    function updateSavedBadges() {
+      const count = appState.savedIds.size;
+      document.getElementById('top-saved-count').textContent = count;
+      const badge = document.getElementById('saved-badge');
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function openSavedDrawer() {
+      showToast(`${appState.savedIds.size} item(s) saved in your reading list`);
+    }
+
+    // =====================================================================
+    // MEMBERSHIP PRICING TOGGLE & SUBSCRIPTION FLOW
+    // =====================================================================
+    function setBillingCycle(cycle) {
+      appState.billingCycle = cycle;
+      const mBtn = document.getElementById('billing-monthly-btn');
+      const aBtn = document.getElementById('billing-annual-btn');
+
+      if (cycle === 'MONTHLY') {
+        mBtn.className = 'px-5 py-2.5 rounded-lg bg-white text-[#080808] font-mono text-xs font-bold uppercase tracking-[0.14em] transition-all cursor-pointer';
+        aBtn.className = 'px-5 py-2.5 rounded-lg text-[#A3A3A3] hover:text-white font-mono text-xs font-bold uppercase tracking-[0.14em] transition-all flex items-center space-x-2 cursor-pointer';
+        document.getElementById('pro-price-display').textContent = '$9';
+        document.getElementById('pro-billing-note').textContent = 'Billed monthly. Cancel anytime.';
+        document.getElementById('pro-cta-btn').innerHTML = 'Subscribe to PRO &mdash; $9 / month';
+
+        document.getElementById('ultimate-price-display').textContent = '$17';
+        document.getElementById('ultimate-billing-note').textContent = 'Billed monthly. Cancel anytime.';
+        document.getElementById('ultimate-cta-btn').innerHTML = 'Subscribe to ULTIMATE &mdash; $17 / month';
+      } else {
+        aBtn.className = 'px-5 py-2.5 rounded-lg bg-white text-[#080808] font-mono text-xs font-bold uppercase tracking-[0.14em] transition-all flex items-center space-x-2 cursor-pointer';
+        mBtn.className = 'px-5 py-2.5 rounded-lg text-[#A3A3A3] hover:text-white font-mono text-xs font-bold uppercase tracking-[0.14em] transition-all cursor-pointer';
+        document.getElementById('pro-price-display').textContent = '$7';
+        document.getElementById('pro-billing-note').textContent = 'Billed $84 annually (2 months free).';
+        document.getElementById('pro-cta-btn').innerHTML = 'Subscribe to PRO &mdash; $7 / month';
+
+        document.getElementById('ultimate-price-display').textContent = '$14';
+        document.getElementById('ultimate-billing-note').textContent = 'Billed $168 annually (2 months free).';
+        document.getElementById('ultimate-cta-btn').innerHTML = 'Subscribe to ULTIMATE &mdash; $14 / month';
+      }
+    }
+
+    function startSubscriptionCheckout(tier) {
+      const isAnnual = appState.billingCycle === 'ANNUAL';
+      const amount = tier === 'PRO' ? (isAnnual ? '$84 / yr' : '$9 / mo') : (isAnnual ? '$168 / yr' : '$17 / mo');
+      const label = `${tier} Membership (${appState.billingCycle})`;
+      openCheckout({ type: 'MEMBERSHIP', tier, label, amount });
+    }
+
+    // =====================================================================
+    // READER MODAL (NEWS DISPATCHES + BOOKS + CASE STUDIES)
+    // =====================================================================
+    function openReaderById(newsId) {
+      const article = newsDispatches[newsId];
+      if (!article) return;
+
+      const unlocked = appState.membershipTier === 'PRO' || appState.membershipTier === 'ULTIMATE';
+      document.getElementById('reader-badge').textContent = article.code;
+      document.getElementById('reader-meta').textContent = `${article.category} • KAIROS NEWS DESK`;
+      document.getElementById('reader-title').textContent = article.title;
+      document.getElementById('reader-subtitle').textContent = article.subtitle;
+      document.getElementById('reader-visual').innerHTML = `
+        <img src="${article.image}" onerror="this.src='https://placehold.co/800x400/181818/ffffff?text=KAIROS+DISPATCH'" alt="${article.title}" class="w-full h-full object-cover grayscale-editorial" />
+      `;
+
+      const contentArea = document.getElementById('reader-content-area');
+      const footerActions = document.getElementById('reader-footer-actions');
+
+      if (unlocked) {
+        contentArea.innerHTML = `
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#080808] font-bold">VERIFIED MEMBER BRIEFING (${appState.membershipTier})</p>
+          <p>${article.abstract}</p>
+          <p>${article.fullBody}</p>
+        `;
+        footerActions.innerHTML = `
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span>ACTIVE ACCESS: <strong>${appState.membershipTier}</strong></span>
+            <button onclick="closeReader()" class="px-4 py-2 bg-[#080808] text-white text-[11px] uppercase cursor-pointer">DONE READING</button>
+          </div>
+        `;
+      } else {
+        contentArea.innerHTML = `
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#080808] font-bold">EXECUTIVE SUMMARY</p>
+          <p>${article.abstract}</p>
+          <div class="p-4 border border-[#DCDCDC] bg-[#F8F8F8] text-xs text-[#525252] italic">
+            Full unredacted geopolitical dispatch and exam/investor strategy notes require PRO ($9/mo) or ULTIMATE ($17/mo) membership.
+          </div>
+        `;
+        footerActions.innerHTML = `
+          <p class="font-mono text-[10px] uppercase tracking-wider text-[#525252] mb-3">UNLOCK FULL NEWS ACCESS</p>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="closeReader(); startSubscriptionCheckout('PRO')" class="py-3 border border-[#080808] text-[#080808] hover:bg-[#080808] hover:text-white font-mono text-[11px] uppercase font-bold cursor-pointer">
+              PRO &mdash; $9/MO
+            </button>
+            <button onclick="closeReader(); startSubscriptionCheckout('ULTIMATE')" class="py-3 bg-[#080808] text-white hover:bg-[#262626] font-mono text-[11px] uppercase font-bold cursor-pointer">
+              ULTIMATE &mdash; $17/MO
+            </button>
+          </div>
+        `;
+      }
+
+      const modal = document.getElementById('reader-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openArchiveReader(itemId) {
+      const allItems = [...booksCatalog, ...caseStudiesCatalog];
+      const item = allItems.find(i => i.id === itemId);
+      if (!item) return;
+
+      const unlocked = hasAccessToEdition(item);
+      document.getElementById('reader-badge').textContent = `${item.code} • ${item.section}`;
+      document.getElementById('reader-meta').textContent = `${item.genre.toUpperCase()} • ${item.readTime}`;
+      document.getElementById('reader-title').textContent = item.title;
+      document.getElementById('reader-subtitle').textContent = item.subtitle;
+      document.getElementById('reader-visual').innerHTML = `<div class="w-40 h-40 shadow-lg">${getCoverSVG(item.svgType)}</div>`;
+
+      const contentArea = document.getElementById('reader-content-area');
+      const footerActions = document.getElementById('reader-footer-actions');
+
+      if (unlocked) {
+        contentArea.innerHTML = `
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#080808] font-bold">CLOUDFLARE R2 SIGNED EDITION UNLOCKED</p>
+          <p>${item.abstract}</p>
+          <p class="p-4 bg-[#F4F4F4] border-l-2 border-[#080808]">${item.fullBody}</p>
+        `;
+        footerActions.innerHTML = `
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span>EDITION UNLOCKED</span>
+            <button onclick="closeReader()" class="px-4 py-2 bg-[#080808] text-white text-[11px] uppercase cursor-pointer">CLOSE READER</button>
+          </div>
+        `;
+      } else {
+        contentArea.innerHTML = `
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#080808] font-bold">EXECUTIVE ABSTRACT</p>
+          <p>${item.abstract}</p>
+        `;
+        footerActions.innerHTML = `
+          <p class="font-mono text-[10px] uppercase tracking-wider text-[#525252] mb-3">CHOOSE ACCESS METHOD</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="closeReader(); openCheckout({ type: 'ITEM', itemId: '${item.id}', label: '${item.title.replace(/'/g, "\\'")}', amount: '$${item.priceUsd}' })" class="py-3 px-3 border border-[#080808] text-[#080808] hover:bg-[#080808] hover:text-white font-mono text-[10px] uppercase font-bold cursor-pointer">
+              BUY THIS EDITION &mdash; $${item.priceUsd}
+            </button>
+            <button onclick="closeReader(); startSubscriptionCheckout('ULTIMATE')" class="py-3 px-3 bg-[#080808] text-white hover:bg-[#262626] font-mono text-[10px] uppercase font-bold cursor-pointer">
+              UNLOCK ALL (ULTIMATE $17/MO)
+            </button>
+          </div>
+        `;
+      }
+
+      const modal = document.getElementById('reader-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReader() {
+      const modal = document.getElementById('reader-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =====================================================================
+    // CHECKOUT & AUTHENTICATION FLOWS
+    // =====================================================================
+    function openCheckout(checkoutData) {
+      appState.pendingCheckout = checkoutData;
+      document.getElementById('checkout-item-name').textContent = checkoutData.label;
+      document.getElementById('checkout-amount-display').textContent = checkoutData.amount;
+      if (appState.currentUserEmail) {
+        document.getElementById('checkout-email-input').value = appState.currentUserEmail;
+      }
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function completeSimulatedPayment(e) {
+      e.preventDefault();
+      const email = document.getElementById('checkout-email-input').value.trim().toLowerCase();
+      const item = appState.pendingCheckout;
+      if (!email || !item) return;
+
+      appState.currentUserEmail = email;
+
+      let adminAccessText = '';
+      let adminStatusText = 'ACTIVE';
+
+      if (item.type === 'MEMBERSHIP') {
+        appState.membershipTier = item.tier;
+        adminAccessText = `${item.tier} (${item.amount})`;
+      } else {
+        appState.purchasedIds.add(item.itemId);
+        adminAccessText = `Individual: ${item.label}`;
+        adminStatusText = 'PAID & UNLOCKED';
+      }
+
+      // Sync to Solo Founder Admin Portal Table
+      const existing = subscriberRecords.find(r => r.email === email);
+      if (existing) {
+        existing.access = adminAccessText;
+        existing.status = adminStatusText;
+      } else {
+        subscriberRecords.unshift({
+          email,
+          access: adminAccessText,
+          status: adminStatusText
+        });
+      }
+
+      updateHeaderAuthUI();
+      closeCheckoutModal();
+      if (appState.activeView === 'BOOKS' || appState.activeView === 'CASE STUDIES') {
+        renderArchiveView();
+      }
+      renderAdminTable();
+      showToast(`Unlocked: ${item.label} for ${email}`);
+    }
+
+    function openAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      if (!email) return;
+      loginDemoUser(email, null);
+    }
+
+    function loginDemoUser(email, presetTier) {
+      appState.currentUserEmail = email;
+      if (presetTier) {
+        appState.membershipTier = presetTier;
+      } else {
+        const found = subscriberRecords.find(r => r.email === email);
+        if (found && found.access.includes('ULTIMATE')) appState.membershipTier = 'ULTIMATE';
+        else if (found && found.access.includes('PRO')) appState.membershipTier = 'PRO';
+      }
+      updateHeaderAuthUI();
+      closeAuthModal();
+      if (appState.activeView === 'BOOKS' || appState.activeView === 'CASE STUDIES') {
+        renderArchiveView();
+      }
+      showToast(`Signed in as ${email}`);
+    }
+
+    function updateHeaderAuthUI() {
+      const dot = document.getElementById('header-auth-dot');
+      const label = document.getElementById('header-auth-label');
+      if (appState.currentUserEmail) {
+        dot.className = 'w-2 h-2 rounded-full bg-current opacity-100';
+        const tierTag = appState.membershipTier ? ` [${appState.membershipTier}]` : '';
+        label.textContent = `${appState.currentUserEmail.split('@')[0]}${tierTag}`;
+      }
+    }
+
+    function handleWeeklyDossierSignup(e) {
+      e.preventDefault();
+      const input = document.getElementById('weekly-dossier-email');
+      const email = input.value.trim().toLowerCase();
+      if (!email) return;
+      input.value = '';
+      showToast(`Subscribed ${email} to The Weekly Intelligence Dossier`);
+    }
+
+    // =====================================================================
+    // SOLO FOUNDER ADMIN PORTAL LOGIC
+    // =====================================================================
+    function renderAdminTable() {
+      const q = (document.getElementById('admin-search-input')?.value || '').toLowerCase().trim();
+      const tbody = document.getElementById('admin-subscriber-tbody');
+      const filtered = subscriberRecords.filter(
+        r => !q || r.email.toLowerCase().includes(q) || r.access.toLowerCase().includes(q) || r.status.toLowerCase().includes(q)
+      );
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr class="hover:bg-[#FAFAFA]">
+          <td class="py-3 px-4 font-medium break-all">${r.email}</td>
+          <td class="py-3 px-4">${r.access}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 border border-[#080808] ${r.status === 'ACTIVE' ? 'bg-[#080808] text-white' : 'bg-white text-[#080808]'} text-[11px] font-bold">
+              ${r.status}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('admin-stat-subscribers').textContent = subscriberRecords.length;
+      document.getElementById('admin-stat-books').textContent = booksCatalog.length;
+      document.getElementById('admin-stat-cases').textContent = caseStudiesCatalog.length;
+      document.getElementById('admin-table-footer').textContent = `TOTAL RECORD COUNT: ${filtered.length} DISPLAYED`;
+    }
+
+    function updateAdminFileLabel(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('admin-file-name').textContent = input.files[0].name.toUpperCase();
+      }
+    }
+
+    function handleAdminPublish(e) {
+      e.preventDefault();
+      const section = document.querySelector('input[name="pub-section"]:checked').value;
+      const title = document.getElementById('admin-pub-title').value.trim();
+      const genre = document.querySelector('input[name="pub-genre"]:checked').value;
+      const priceUsd = parseInt(document.getElementById('admin-pub-price').value, 10) || 29;
+      const year = document.getElementById('admin-pub-year').value.trim() || '2026';
+      const summary = document.getElementById('admin-pub-summary').value.trim();
+
+      if (!title || !summary) return;
+
+      const isCases = section === 'CASE STUDIES';
+      const targetArray = isCases ? caseStudiesCatalog : booksCatalog;
+      const prefix = isCases ? 'CS' : 'BK';
+      const nextCode = `${prefix}-00${targetArray.length + 1}`;
+
+      const newEntry = {
+        id: `${prefix.toLowerCase()}-${Date.now()}`,
+        section,
+        code: nextCode,
+        title,
+        shortTitle: title.split(' ').slice(0, 2).join(' '),
+        genre,
+        year,
+        readTime: '15 MIN READ',
+        priceUsd,
+        spineBg: '#080808',
+        spineText: '#FFFFFF',
+        subtitle: summary,
+        abstract: summary,
+        fullBody: `${summary} Published directly via the KAIROS Solo Founder Admin Portal to Cloudflare R2 and unlocked immediately for ULTIMATE members.`,
+        svgType: isCases ? 'bauhaus' : 'concentric'
+      };
+
+      targetArray.unshift(newEntry);
+      document.getElementById('admin-publish-form').reset();
+      document.getElementById('admin-file-name').textContent = 'SELECT FILE (.PDF / .MD)';
+      renderAdminTable();
+
+      showToast(`Published "${title}" to ${section} & notified ${subscriberRecords.length} subscribers`);
+    }
+
+    function triggerReleaseBroadcast() {
+      showToast(`Release email dispatched to all ${subscriberRecords.length} subscribers`);
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3600);
+    }
+
+    // Keyboard Support
+    document.addEventListener('keydown', e => {
+      if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+      if (appState.activeView === 'BOOKS' || appState.activeView === 'CASE STUDIES') {
+        if (e.key === 'ArrowLeft') stepShelf(-1);
+        if (e.key === 'ArrowRight') stepShelf(1);
+      }
+      if (e.key === 'Escape') {
+        closeReader();
+        closeAuthModal();
+        closeCheckoutModal();
+      }
+    });
+
+    // Initialize on News View
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo('NEWS');
+      renderAdminTable();
+    });
+  </script>
+</body>
+</html>
