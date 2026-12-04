@@ -67,7 +67,17 @@ These are planning recommendations, not deployed services or final vendor select
 3. **Store and news workflow:** e-book checkout and secure delivery, plus the news collection and human-review queue.
 4. **Testing and launch:** payment and access checks, restore test, load test, legal-page review, live-payment readiness, and owner handover.
 
-Each phase should be reviewed and approved by the owner before the next begins. The detailed original brief is [Kairos Website Requirements Document.docx](./Kairos%20Website%20Requirements%20Document.docx).
+Each phase should be reviewed and approved by the owner before the next begins.
+
+## Documentation
+
+| Document | Purpose |
+| --- | --- |
+| [Website Requirements Specification v2.0](./docs/Kairos-Website-Requirements-Specification-v2.0.md) ([.docx](./docs/Kairos-Website-Requirements-Specification-v2.0.docx)) | The formal product specification. Numbered requirements with MoSCoW priorities, acceptance criteria, risks and a decision register. Governs scope. |
+| [Backend Requirements Specification v1.0](./docs/Kairos-Backend-Requirements-Specification-v1.0.md) ([.docx](./docs/Kairos-Backend-Requirements-Specification-v1.0.docx)) | Server-side design: services, data model, API surface, Razorpay integration, security and acceptance tests. |
+| [Kairos Website Requirements Document.docx](./Kairos%20Website%20Requirements%20Document.docx) | The original brief of 19 November 2026, retained as the v1.0 source of record. Superseded by the specification above. |
+
+**Open decision:** the original brief recommends managed WordPress, which implies no custom backend. The Backend Requirements Specification assumes a custom build. That choice is recorded as DEC-1 and must be settled before Phase 2 begins.
 
 ## Repository layout
 

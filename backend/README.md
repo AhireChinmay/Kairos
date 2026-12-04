@@ -1,5 +1,7 @@
 # Backend
 
+**Specification:** [Kairos — Backend Requirements Specification v1.0](../docs/Kairos-Backend-Requirements-Specification-v1.0.md). Read it before writing any code here. Appendix A gives the implementation order for Phase 2, and the sequence matters: the webhook endpoint and its test suite come before checkout, so that access is never granted on a browser redirect.
+
 There is no backend implementation yet. The requirements recommend managed WordPress as the content and membership platform, with a separate scheduled Python or Node.js service for news collection and draft creation. Confirm the final platform, hosting, plugins, and integrations before building.
 
 Planned responsibilities:
